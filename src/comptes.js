@@ -1,7 +1,7 @@
 /* ═══ COMPTES : un compte = un personnage + une progression ═══
    Copie locale dans localStorage (leparquet.c.<id>), copie en ligne quand la page tourne sur claude.ai. */
 const CLE='leparquet.v1',CC='leparquet.c.',CA='leparquet.actif';
-const VIDE=()=>({v:1,xp:0,serie:0,serieMax:0,done:{},vies:{1:3,2:3,3:3,4:3},traps:{},th:{},jour:{},joursSuite:0,dernierJour:'',badges:[],clin:0,opt:{m:false,s:true,chrono:false,libre:false},vuClin:[]});
+const VIDE=()=>({v:1,xp:0,serie:0,serieMax:0,done:{},vies:{1:3,2:3,3:3,4:3},traps:{},th:{},jour:{},joursSuite:0,dernierJour:'',badges:[],part:{},clin:0,opt:{m:false,s:true,chrono:false,libre:false},vuClin:[]});
 const PEAUX=[['#fbe0cd','Porcelaine'],['#f3cdb0','Claire'],['#e8b995','Beige'],['#dba67c','Miel'],['#cb9166','Dorée'],['#b87c50','Olive foncé'],['#9d6640','Caramel'],['#7d4c2e','Brune'],['#5e3721','Ébène clair'],['#42261a','Ébène']];
 const CHEV=[['#17141c','Noir'],['#2c1c15','Brun noir'],['#4d2f1e','Châtain foncé'],['#7a4c2a','Châtain'],['#a87940','Blond foncé'],['#d9b566','Blond'],['#efe0b5','Platine'],['#a1421f','Roux'],['#6b1c2c','Bordeaux'],['#a9b0bd','Gris'],['#2f6fae','Bleu'],['#c2558f','Rose']];
 const YEUX=[['#2a1a12','Noirs'],['#5b371d','Marron'],['#8a5f2a','Noisette'],['#c08a2e','Ambre'],['#4d7a45','Verts'],['#3f78b5','Bleus'],['#75838f','Gris']];
@@ -18,13 +18,14 @@ function propreE(s){const d=VIDE();if(!s||typeof s!=='object')return d;const G=1
  for(const[k,v]of obj(s.traps))if(/^[1-7]$/.test(k))d.traps[k]={n:num(v.n,0,G),ok:num(v.ok,0,G)};
  for(const[k,v]of obj(s.th))d.th[txt(k)]={ok:num(v.ok,0,G),ko:num(v.ko,0,G),c:['P','B','L'].includes(v.c)?v.c:'P'};
  for(const[k,v]of obj(s.jour))if(jr.test(k))d.jour[k]={id:txt(v.id).slice(0,4),ok:!!v.ok,note:num(v.note,0,20)};
+ for(const[k,v]of obj(s.part))if(/^[PBL][1-3]$/.test(k))d.part[k]={d:[0,1,2].map(i=>String(v.d?.[i]??'').slice(0,6000)),s:num(v.s,0,1e6),m:num(v.m,0,9e15),note:v.note==null?null:num(v.note*2,0,40)/2,nb:num(v.nb,0,999)};
  if(Array.isArray(s.badges))d.badges=[...new Set(s.badges.map(txt))].slice(0,60);if(Array.isArray(s.vuClin))d.vuClin=s.vuClin.map(txt).slice(0,25);for(const k in d.opt)if(s.opt&&k in s.opt)d.opt[k]=!!s.opt[k];return d}
 function propreC(c){if(!c||typeof c!=='object'||!/^[a-z0-9]{6,16}$/.test(c.id))return null;const b={v:1,id:c.id,maj:num(c.maj,0,9e15),rz:num(c.rz,0,1e6)};return c.mort?{...b,mort:1}:{...b,p:propreP(c.p),E:propreE(c.E)}}
 const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(a=>[a,v[a]])):v);
 /* Deux copies du même compte : on garde le meilleur des deux, jamais la perte */
 function fusion(a,b){if(a.mort)return a;if(b.mort)return b;let[n,o]=a.maj>b.maj||(a.maj===b.maj&&canon(a)>=canon(b))?[a,b]:[b,a];if(n.rz!==o.rz)return{...n,rz:Math.max(n.rz,o.rz),E:n.rz>o.rz?n.E:o.E};
  const N=n.E,O=o.E,E={...N},mx=(x,y,f)=>{const r={...y,...x};for(const k in r)if(x[k]&&y[k])r[k]=f(x[k],y[k]);return r};for(const k of['xp','serieMax','clin'])E[k]=Math.max(N[k],O[k]);
- E.done=mx(N.done,O.done,(x,y)=>({...x,note:Math.max(x.note,y.note),e:Math.max(x.e,y.e)}));E.traps=mx(N.traps,O.traps,(x,y)=>({n:Math.max(x.n,y.n),ok:Math.max(x.ok,y.ok)}));E.th=mx(N.th,O.th,(x,y)=>({c:x.c,ok:Math.max(x.ok,y.ok),ko:Math.max(x.ko,y.ko)}));E.jour={...O.jour,...N.jour};
+ E.done=mx(N.done,O.done,(x,y)=>({...x,note:Math.max(x.note,y.note),e:Math.max(x.e,y.e)}));E.traps=mx(N.traps,O.traps,(x,y)=>({n:Math.max(x.n,y.n),ok:Math.max(x.ok,y.ok)}));E.th=mx(N.th,O.th,(x,y)=>({c:x.c,ok:Math.max(x.ok,y.ok),ko:Math.max(x.ko,y.ko)}));E.jour={...O.jour,...N.jour};E.part=mx(N.part,O.part,(x,y)=>{const r=x.m>=y.m?x:y;return{...r,note:x.note==null?y.note:y.note==null?x.note:Math.max(x.note,y.note),nb:Math.max(x.nb,y.nb)}});
  if(O.dernierJour>N.dernierJour){E.dernierJour=O.dernierJour;E.joursSuite=O.joursSuite}else if(O.dernierJour===N.dernierJour)E.joursSuite=Math.max(N.joursSuite,O.joursSuite);E.badges=[...new Set([...N.badges,...O.badges])];return{...n,E}}
 /* ─── Copie locale ─── */
 let saveOK=true,COMPTES=[],CPT=null,E=VIDE();

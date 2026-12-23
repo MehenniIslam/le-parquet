@@ -1299,7 +1299,7 @@ body[data-jeu=""]:not([data-shot=menu]) .voile{
   white-space:nowrap
 }
 
-.outils button:hover{
+.outils button:hover:not(.actif){
   background:#1c2a4d
 }
 
@@ -4129,6 +4129,288 @@ body[data-jeu=""]:not([data-shot=menu]) .voile{
   .moi .avatar{
     width:36px;
     height:36px
+  }
+}
+
+/* partiels */
+
+.part-b{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:14px 28px;
+  align-items:center;
+  padding:22px 28px;
+  margin:-20px 0 44px;
+  border-radius:12px;
+  border:1px solid #fff2cf;
+  background:linear-gradient(160deg,#f6edd8,#d9c69c);
+  color:var(--encre)
+}
+
+.part-b h2{
+  font-size:29px;
+  font-weight:900
+}
+
+.part-b p{
+  line-height:1.5
+}
+
+.part-n{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  color:#fff
+}
+
+.sons-b{
+  display:none
+}
+
+.exam{
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:32px;
+  align-items:start;
+  max-width:1280px
+}
+
+.sujet{
+  position:sticky;
+  top:84px;
+  max-height:calc(100vh - 104px);
+  overflow-y:auto
+}
+
+.sujet h1{
+  margin:4px 0 6px
+}
+
+.sujet .faits{
+  margin:12px 0;
+  font-size:17px
+}
+
+.cons{
+  border-top:1px solid #b99b5a;
+  padding-top:12px;
+  font-size:15px;
+  color:#54452f;
+  line-height:1.5
+}
+
+.cp-h{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  align-items:center;
+  justify-content:space-between
+}
+
+.chr2{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-size:18px;
+  color:var(--or)
+}
+
+.chr2.vite{
+  color:#ff9d8f
+}
+
+.pq{
+  margin-top:22px
+}
+
+.pq label{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:2px 12px;
+  margin-bottom:9px;
+  line-height:1.4
+}
+
+.pq label b{
+  font:700 20px var(--ti);
+  color:var(--or)
+}
+
+.pq label em{
+  font-style:normal;
+  color:var(--gris);
+  font-size:14.5px;
+  grid-row:1;
+  grid-column:2
+}
+
+.pq label span{
+  grid-column:1/-1
+}
+
+.pq textarea{
+  width:100%;
+  border-radius:7px;
+  background:repeating-linear-gradient(#fbf6e8 0 29px,#dccfae 29px 30px) local;
+  color:var(--encre);
+  border:2px solid #b99b5a;
+  padding:0 14px;
+  font-size:17px;
+  line-height:30px;
+  resize:vertical
+}
+
+.pq textarea::-moz-placeholder{
+  color:#7a6a4c
+}
+
+.pq textarea::placeholder{
+  color:#7a6a4c
+}
+
+.cpt{
+  color:var(--gris);
+  font-size:14px
+}
+
+.exam .cta.gche{
+  margin-top:22px
+}
+
+.p-tot{
+  display:flex;
+  gap:18px 40px;
+  align-items:center;
+  margin:22px 0;
+  padding:18px 22px;
+  border-radius:10px;
+  background:#16213f;
+  border:1px solid var(--or);
+  position:sticky;
+  top:72px;
+  z-index:3
+}
+
+.p-tot p{
+  line-height:1.5;
+  color:#f0dca0;
+  max-width:62ch
+}
+
+.pc-q h2{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font-size:24px
+}
+
+.pc-q h2 em{
+  font-style:normal;
+  color:var(--or);
+  white-space:nowrap
+}
+
+.pc-g{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px
+}
+
+.ta{
+  padding:16px 18px;
+  border-radius:8px;
+  background:rgba(17,25,48,.94);
+  border:1px solid #42527c
+}
+
+.ta.co{
+  background:linear-gradient(160deg,#fbf4e2,#e8d9b6);
+  color:var(--encre);
+  border-color:#fff2cf
+}
+
+.ta h3{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:6px
+}
+
+.ta p{
+  white-space:pre-line;
+  line-height:1.6;
+  overflow-wrap:anywhere
+}
+
+.bareme{
+  margin-top:14px
+}
+
+.bareme legend{
+  font-weight:600;
+  margin-bottom:8px
+}
+
+.bareme .bloc b{
+  margin-left:auto;
+  white-space:nowrap
+}
+
+@media(max-width:899px){
+  .part-b,.exam,.pc-g{
+    grid-template-columns:minmax(0,1fr)
+  }
+
+  .part-b{
+    padding:20px
+  }
+
+  .part-n{
+    flex-direction:row;
+    flex-wrap:wrap
+  }
+
+  .sujet{
+    position:relative;
+    top:0;
+    max-height:none
+  }
+
+  .p-tot{
+    top:62px;
+    padding:10px 16px
+  }
+
+  .p-tot .note20 b{
+    font-size:46px
+  }
+
+  .p-tot p{
+    display:none
+  }
+}
+
+@media(max-width:480px){
+  .entete:has(.outils) .sons{
+    display:none
+  }
+
+  .sons-b{
+    display:inline-flex
+  }
+}
+
+@media(max-width:1320px) and (min-width:1181px){
+  .outils button{
+    padding:0 8px;
+    font-size:14px
+  }
+
+  .entete{
+    gap:10px
+  }
+
+  .entete .sons span{
+    display:none
   }
 }
 </style></head>
@@ -9062,6 +9344,93 @@ Q('P','Numéros d’articles','L’article 226-1 réprime…','l’atteinte à l
 Q('P','Causalité','Ordre du raisonnement en matière non intentionnelle ?','Causalité, puis faute requise',[['Faute, puis causalité','Tu ne sais pas encore quelle faute chercher.',6],['Gravité du dommage, puis faute','La gravité ne détermine rien.',6],['Intention, puis faute','Il n’y a pas d’intention.',6]],'Directe : simple. Indirecte : qualifiée.',['La nature de la causalité détermine la faute (art. 121-3).','On ignore la causalité au départ.','On commence donc par elle.'],['121-3'],{fam:6})
 ];
 
+/* ═══ PARTIELS BLANCS ═══ sujets inédits, corrigés rédigés. Références : uniquement celles du jeu.
+   q : {t, pts, l (lignes), ph (amorce), bar:[[points, critère, groupes de mots-clés (tous requis)]], mod (corrigé)} */
+const TYPES={cas:['Cas pratique','Qualifie les faits, énonce la règle, applique-la, conclus. Une réponse par question.'],com:['Commentaire d’arrêt','Fiche d’arrêt, problème de droit, puis plan détaillé en deux parties.'],dis:['Dissertation','Introduction, problématique, puis plan détaillé en deux parties.']};
+const PARTIELS=[
+{id:'P1',m:'P',ty:'cas',titre:'L’entrepôt de la rue des Forges',min:90,
+sujet:['Une nuit de novembre, Romain force la serrure d’un entrepôt pour y voler des outils. Théo, son ami, l’a conduit sur place. Il sait ce que Romain vient faire et surveille la rue, prêt à le prévenir.','Dès que la porte cède, une alarme se déclenche. Romain s’enfuit sans rien emporter. Dans la cour, le gardien, M. Lantier, lui barre le passage. Romain le pousse violemment des deux mains pour s’échapper, sans vouloir le tuer. La tête de M. Lantier heurte une bordure en béton. Il meurt de cette blessure le lendemain.'],
+q:[{t:'Romain peut-il être poursuivi pour le vol qu’il n’a pas pu mener au bout ?',pts:7,l:9,ph:'Selon l’article 121-5 du Code pénal…',bar:[[1,'Définit le vol : soustraction frauduleuse de la chose d’autrui (art. 311-1)',[['soustraction'],['frauduleu'],['autrui','311-1']]],[2,'Énonce les deux conditions de la tentative (art. 121-5)',[['commencement d.?execution'],['desistement','independant']]],[1.5,'Applique : forcer la serrure est un commencement d’exécution',[['serrure','forc'],['commencement','execution']]],[1.5,'Applique : l’alarme rend le désistement involontaire',[['alarme'],['involontaire','independant','pas volontaire','non volontaire']]],[1,'Conclut clairement : tentative de vol punissable',[['tentative'],['vol'],['punissable','coupable','poursuivi','responsable','peut etre']]]],
+mod:'Le vol est la soustraction frauduleuse de la chose d’autrui (art. 311-1 C. pén.). Romain n’a rien emporté : l’infraction n’est pas consommée. Il faut donc rechercher une tentative.\nLa tentative suppose un commencement d’exécution, et une absence de résultat due à des circonstances indépendantes de la volonté de l’auteur (art. 121-5). Pour un délit, elle n’est punissable que si la loi le prévoit, ce qui est le cas du vol.\nEn l’espèce, forcer la serrure d’un entrepôt pour y prendre des outils tend directement et immédiatement au vol : l’exécution a commencé. Romain a fui à cause de l’alarme, cause extérieure : son désistement n’est pas volontaire.\nPar conséquent, Romain peut être poursuivi pour tentative de vol. L’action à deux permettra de discuter la circonstance aggravante de réunion (art. 311-4).'},
+{t:'Quelle est la responsabilité de Théo, resté dans la rue ?',pts:6,l:8,ph:'La question est de savoir si le guetteur est complice ou coauteur…',bar:[[1.5,'Rappelle la complicité par aide ou assistance (art. 121-7) et ses conditions',[['complic'],['aide','assistance'],['121-7','fait principal','sciemment']]],[1.5,'Mobilise Crim., 3 mars 2021 : le guetteur est coauteur',[['2021','chambre criminelle','jurisprudence','cassation'],['coauteur']]],[1.5,'Applique : il conduit, surveille, et connaît le projet',[['surveill','guet','conduit'],['sait','savait','connai','connaissance','sciemment']]],[1.5,'Conclut, en citant la peine encourue comme auteur',[['theo','il '],['tentative','vol'],['coauteur','complice'],['puni','encour','poursuivi','responsable','coupable']]]],
+mod:'Deux qualifications sont possibles. La complicité par aide ou assistance (art. 121-7) suppose un fait principal punissable, même seulement tenté, un acte d’aide antérieur ou concomitant, et l’intention de s’associer à l’infraction. Le complice est puni comme auteur (art. 121-6).\nLa chambre criminelle a toutefois retenu, le 3 mars 2021, que celui qui fait le guet pendant qu’un autre commet l’infraction en est le coauteur.\nEn l’espèce, Théo a conduit Romain, puis surveillé la rue au moment des faits, en connaissant le projet. Le fait principal existe : la tentative de vol.\nPar conséquent, Théo peut être poursuivi comme coauteur de la tentative de vol. À défaut, il en serait complice, et la peine encourue serait la même. La solution de 2021 est discutée : le guet ressemble davantage à une aide qu’à l’exécution du vol.'},
+{t:'Quelle qualification retenir contre Romain pour la mort de M. Lantier ?',pts:7,l:9,ph:'L’homicide peut être volontaire, involontaire, ou résulter de violences…',bar:[[1.5,'Écarte le meurtre (art. 221-1) faute d’intention de tuer',[['meurtre','221-1'],['intention','volonte de tuer','animus','sans vouloir']]],[1.5,'Écarte l’homicide involontaire : le geste, lui, est volontaire',[['homicide involontaire','221-6','imprudence'],['volontaire']]],[1.5,'Énonce les violences mortelles sans intention de donner la mort (art. 222-7)',[['violence'],['222-7','sans intention de la donner','sans intention de donner']]],[1.5,'Applique : poussée volontaire, lien de causalité avec le décès',[['pouss','bouscul'],['causal','cause','tete','bordure']]],[1,'Conclut et donne la peine : 15 ans de réclusion',[['quinze','15'],['222-7','violence','reclusion']]]],
+mod:'Le meurtre suppose la volonté de donner la mort (art. 221-1). Romain voulait seulement s’échapper : cette qualification est exclue. L’homicide involontaire (art. 221-6) suppose une imprudence. Or le geste de Romain est volontaire.\nLes violences ayant entraîné la mort sans intention de la donner sont punies de quinze ans de réclusion criminelle (art. 222-7). Elles supposent un acte de violence volontaire, un décès et un lien de causalité. L’auteur répond du résultat, même s’il ne l’a pas voulu.\nEn l’espèce, Romain a volontairement poussé M. Lantier des deux mains. La chute contre la bordure, provoquée par ce geste, a causé la blessure mortelle.\nPar conséquent, Romain encourt quinze ans de réclusion criminelle pour violences ayant entraîné la mort sans intention de la donner.'}],
+a:['121-5','121-6','121-7','221-1','221-6','222-7','311-1','311-4'],j:['guet'],piege:'Ne justifie jamais l’acte matériel par ce que Romain voulait. Décris d’abord le geste, puis l’intention.'},
+{id:'P2',m:'P',ty:'com',titre:'Perdereau : tuer un mort',min:120,
+sujet:['Commente la décision suivante : Cass. crim., 16 janvier 1986, Perdereau.','Au cours d’une bagarre, un premier homme assomme la victime et l’étrangle. Le lendemain, Perdereau, qui la croit encore vivante, la frappe à coups de bouteille sur le crâne et lui serre le cou avec un lien. L’expertise établit que la victime était déjà morte à ce moment. La chambre d’accusation renvoie Perdereau devant la cour d’assises pour tentative d’homicide volontaire. Il se pourvoit en cassation : on ne peut pas tuer un mort.','La Cour écarte cet argument. Il importe peu que la victime ait été déjà décédée : les faits caractérisent un commencement d’exécution et n’ont manqué leur effet que par des circonstances indépendantes de la volonté de leur auteur. L’arrêt de renvoi est cassé pour un autre motif, une contradiction dans sa rédaction.'],
+q:[{t:'Fiche d’arrêt : faits qualifiés, procédure, prétentions, problème de droit, solution',pts:8,l:12,ph:'En l’espèce, un individu…',bar:[[1.5,'Faits qualifiés : coups portés à une personne déjà morte, que l’auteur croyait vivante',[['coup','frapp','etrangl'],['deja mort','deja deced','deced','cadavre'],['croya','ignor','pensa','vivant']]],[1.5,'Procédure : renvoi par la chambre d’accusation, puis pourvoi',[['chambre d.?accusation'],['pourvoi','pourvu','cassation']]],[1,'Prétention du demandeur : sans vie à atteindre, pas de tentative',[['impossib','ne peut pas tuer','ne peut tuer','pas de tentative','deja mort']]],[2,'Problème de droit formulé en termes généraux',[['\\?','si '],['tentative'],['mort','impossible','deced']]],[2,'Solution : décès antérieur, circonstance indépendante de la volonté',[['independant'],['volonte'],['commencement d.?execution']]]],
+mod:'Faits. Un individu porte des coups et étrangle une personne qu’il croit vivante. Elle était en réalité décédée depuis la veille, à la suite des violences d’un tiers.\nProcédure. La chambre d’accusation le renvoie devant la cour d’assises pour tentative d’homicide volontaire. Il forme un pourvoi.\nPrétention. Selon lui, l’homicide suppose une personne en vie : l’infraction était impossible, donc la tentative aussi.\nProblème de droit. La tentative d’homicide volontaire est-elle punissable lorsque la victime était déjà morte au moment des actes, à l’insu de leur auteur ?\nSolution. Oui. La chambre criminelle juge le décès antérieur indifférent : il y a eu commencement d’exécution, et le résultat n’a manqué qu’en raison d’une circonstance indépendante de la volonté de l’auteur. L’arrêt de renvoi est cependant cassé, mais pour une contradiction étrangère à cette question.'},
+{t:'Sens, valeur et portée de la décision',pts:5,l:8,ph:'La Cour admet la répression de l’infraction impossible…',bar:[[2,'Sens : l’infraction impossible est assimilée à la tentative (art. 121-5 actuel)',[['impossible'],['tentative'],['121-5','commencement','independant']]],[1.5,'Valeur : la dangerosité de l’auteur prime, mais aucune vie n’était menacée',[['intention','dangero','subjecti','volonte'],['critiqu','discut','contest','resultat','objecti','legalite','vie']]],[1.5,'Portée : la qualification est la tentative, jamais le meurtre consommé',[['portee','desormais','consacr','principe','solution','consomm'],['meurtre','homicide','tentative']]]],
+mod:'Sens. La Cour assimile l’infraction impossible à la tentative de l’article 121-5 actuel. Elle regarde ce que l’auteur a fait et voulu, pas ce qui pouvait objectivement arriver.\nValeur. La solution se justifie par la dangerosité de l’auteur : seul un fait qu’il ignorait a empêché le meurtre. Elle reste discutée, car aucune vie n’était en péril et l’interprétation stricte de la loi pénale impose la prudence.\nPortée. Celui qui frappe un cadavre en croyant la victime vivante commet une tentative de meurtre. Il n’y a pas de meurtre consommé, puisque la mort n’est pas son œuvre.'},
+{t:'Plan détaillé : deux parties, deux sous-parties, avec une idée par sous-partie',pts:7,l:12,ph:'I. …\nA. …\nB. …\nII. …',bar:[[2,'Deux parties et quatre sous-parties visibles',[['(^|\\n)\\s*i[ .)-]'],['(^|\\n)\\s*ii[ .)-]'],['(^|\\n)\\s*a[ .)-]'],['(^|\\n)\\s*b[ .)-]']]],[2,'Une partie sur les conditions de la tentative appliquées à l’espèce',[['commencement'],['independant','desistement','circonstance']]],[2,'Une partie qui discute la solution au lieu de la répéter',[['critiqu','discut','portee','limite','justifi','dangero','contest']]],[1,'Titres qui répondent au problème posé',[['impossible','mort','cadavre'],['punissable','repress','repression','puni']]]],
+mod:'I. L’indifférence du décès antérieur à la caractérisation de la tentative\nA. Un commencement d’exécution constaté : les coups et l’étranglement tendaient directement à donner la mort.\nB. Un résultat manqué par une circonstance indépendante de la volonté : l’auteur ignorait le décès.\nII. La répression discutée de l’infraction impossible\nA. Une solution fondée sur la dangerosité de l’auteur : la loi pénale protège aussi la société contre l’intention passée à l’acte.\nB. Une solution contestable au regard du résultat : aucune vie n’était atteinte, et la frontière avec la simple intention criminelle doit rester nette.'}],
+a:['111-3','121-4','121-5','221-1'],j:['perdereau'],piege:'Beaucoup de copies écrivent que le pourvoi est rejeté. L’argument de Perdereau est écarté, mais l’arrêt de renvoi est cassé pour un autre motif.'},
+{id:'P3',m:'P',ty:'dis',titre:'Punir celui qui a échoué',min:120,
+sujet:['Sujet de dissertation : « Le droit pénal punit-il l’intention ou le résultat ? »','Appuie-toi sur la tentative, sur la distinction entre infractions matérielles et formelles, et sur les infractions non intentionnelles.'],
+q:[{t:'Introduction : accroche, définitions, intérêt du sujet, problématique, annonce du plan',pts:8,l:12,ph:'Nul n’est puni pour ses seules pensées…',bar:[[1,'Accroche en rapport avec le sujet',[['pensee','intention','resultat','perdereau']]],[2,'Définit l’intention et le résultat',[['intention'],['volonte','conscience'],['resultat','dommage']]],[1.5,'Rappelle la légalité (art. 111-3) ou l’exigence d’un acte matériel',[['111-3','legalite','acte materiel','element materiel']]],[2,'Problématique formulée comme une question',[['\\?','dans quelle mesure','se demander']]],[1.5,'Annonce un plan en deux parties',[['\\(?i\\)?[ .)]','d.?abord','premier','premiere'],['\\(?ii\\)?[ .)]','ensuite','second','seconde','enfin']]]],
+mod:'On ne condamne personne pour une pensée. Pourtant, l’arrêt Perdereau (Crim., 16 janvier 1986) admet la tentative de meurtre contre celui qui frappe un mort : aucun résultat n’était possible, seule l’intention avait pris corps.\nL’intention est la volonté d’accomplir un acte que l’on sait interdit. Le résultat est le dommage que l’infraction cause, ou cherche à causer. Entre les deux se trouve l’acte matériel, sans lequel le principe de légalité (art. 111-3 C. pén.) interdit de punir.\nLe sujet mesure ce que la peine sanctionne : une personne dangereuse ou un dommage accompli.\nDans quelle mesure la répression dépend-elle du résultat plutôt que de l’intention ?\nLe droit pénal peut punir sans attendre le résultat (I), mais celui-ci garde un rôle décisif dans la qualification et la peine (II).'},
+{t:'Plan détaillé, avec exemples et textes dans chaque sous-partie',pts:9,l:14,ph:'I. …\nA. …\nB. …\nII. …',bar:[[2,'Deux parties et quatre sous-parties visibles',[['(^|\\n)\\s*i[ .)-]'],['(^|\\n)\\s*ii[ .)-]'],['(^|\\n)\\s*a[ .)-]'],['(^|\\n)\\s*b[ .)-]']]],[2.5,'Traite la tentative (art. 121-5) et l’infraction impossible',[['tentative'],['121-5','commencement'],['impossible','perdereau']]],[2,'Distingue infraction formelle et matérielle, avec un exemple',[['formelle'],['materielle'],['empoisonnement','221-5','meurtre']]],[2.5,'Traite les infractions non intentionnelles ou les violences mortelles',[['involontaire','121-3','imprudence','222-7','fauchon']]]],
+mod:'I. Une répression possible sans résultat\nA. La tentative : un commencement d’exécution et une absence de désistement volontaire suffisent (art. 121-5). Perdereau étend la solution à l’infraction impossible.\nB. L’infraction formelle : l’empoisonnement (art. 221-5) est consommé dès l’administration de la substance mortelle, que la victime meure ou non. L’infraction obstacle intervient encore plus tôt.\nII. Un résultat qui reste décisif\nA. Pour les infractions non intentionnelles : sans dommage, pas d’homicide involontaire (art. 221-6), et la tentative est inconcevable. L’article 121-3 module alors la faute exigée selon la causalité.\nB. Pour le choix de la peine : le même geste volontaire change de qualification lorsque la mort survient (art. 222-7). Le résultat aggrave la peine, même quand il n’est pas voulu. Pour les infractions matérielles, comme le meurtre, sa survenance sépare la consommation de la tentative.'},
+{t:'Conclusion : réponse nette à la problématique et ouverture',pts:3,l:5,ph:'En définitive…',bar:[[2,'Répond à la question posée',[['intention'],['resultat'],['donc','ainsi','definitive','en somme','conclusion','par consequent']]],[1,'Ne conclut pas par une opinion morale',[['droit','loi','penal','repress','peine']]]],
+mod:'En définitive, le droit pénal ne punit ni l’intention seule ni le résultat seul. Il exige un acte, que l’intention oriente et que le résultat mesure. L’équilibre se déplace lorsque le législateur multiplie les infractions obstacles, qui punissent de plus en plus tôt.'}],
+a:['111-3','121-3','121-5','221-5','221-6','222-7'],j:['perdereau'],piege:'Formelle et obstacle ne sont pas synonymes : la première vise déjà le dommage, la seconde punit un comportement dangereux avant lui.'},
+{id:'B1',m:'B',ty:'cas',titre:'Le champ, le mur et le puits',min:90,
+sujet:['En 2013, Jeanne achète un champ à Marc par acte notarié. L’acte est régulier et Jeanne croit sincèrement que Marc est propriétaire. Il ne l’était pas : le champ appartenait à Mme Aubry. Depuis, Jeanne cultive le champ chaque année, au vu de tous et sans interruption. En 2026, les héritiers de Mme Aubry le lui réclament.','La même année, un géomètre constate que le mur de son voisin, M. Faure, dépasse de 12 centimètres sur le champ. M. Faure est de bonne foi et propose une indemnité.','Enfin, Jeanne fait réparer un vieux puits dans le champ. En retirant une pierre, le maçon, M. Diallo, découvre par hasard une boîte de pièces d’or. Personne ne peut prouver en être propriétaire.'],
+q:[{t:'Jeanne est-elle devenue propriétaire du champ ?',pts:8,l:10,ph:'Selon l’article 2272 du Code civil…',bar:[[2,'Énonce l’usucapion abrégée : 10 ans, bonne foi et juste titre (art. 2272)',[['dix','10 ans'],['bonne foi'],['juste titre']]],[1.5,'Énonce les qualités de la possession utile (art. 2261)',[['2261','possession'],['continue'],['paisible','publique','equivoque']]],[1.5,'Applique le juste titre : acte notarié émanant d’un non-propriétaire',[['acte','notari'],['titre'],['marc','non.?proprietaire','pas proprietaire','n.?etait pas']]],[1.5,'Applique la durée et la possession : 2013 à 2026, culture au vu de tous',[['2013','treize','13'],['cultiv','au vu','continu']]],[1.5,'Conclut : revendication rejetée, Jeanne est propriétaire',[['jeanne','elle'],['proprietaire'],['donc','consequent','ainsi','conclusion']]]],
+mod:'La prescription acquisitive immobilière est en principe de trente ans. Elle est ramenée à dix ans pour celui qui acquiert de bonne foi et par juste titre (art. 2272 C. civ.). La possession doit être continue, paisible, publique, non équivoque et à titre de propriétaire (art. 2261).\nEn l’espèce, l’acte notarié aurait transféré la propriété s’il était venu du véritable propriétaire : c’est un juste titre. Jeanne croyait que Marc était propriétaire : elle est de bonne foi. Elle cultive le champ depuis 2013, sans interruption et au vu de tous. En 2026, treize ans se sont écoulés, et la possession est utile.\nLa propriété ne se perd pas par le non-usage (art. 2227), mais elle peut être acquise par un tiers grâce à la prescription.\nPar conséquent, Jeanne est devenue propriétaire du champ. La revendication des héritiers doit être rejetée.'},
+{t:'Jeanne peut-elle exiger la démolition de la partie du mur qui dépasse ?',pts:6,l:8,ph:'La propriété est le droit de jouir et disposer des choses…',bar:[[2,'Vise les articles 544 et 545 : nul n’est contraint de céder sa propriété',[['545'],['contraint','ceder','utilite publique']]],[1.5,'Énonce que l’empiètement est sanctionné même minime et sans faute',[['empiet'],['minime','faible','quelques','bonne foi']]],[1.5,'Applique : 12 cm, bonne foi et offre d’indemnité indifférentes',[['12','douze','centimetre'],['bonne foi','indemnit']]],[1,'Conclut : la démolition peut être exigée',[['demoli','demolition','retrait','suppression'],['peut','doit','exiger']]]],
+mod:'Le propriétaire jouit de son bien de la manière la plus absolue (art. 544 C. civ.). Nul ne peut être contraint de céder sa propriété, sauf pour cause d’utilité publique et contre indemnité (art. 545). La jurisprudence en déduit que l’empiètement ouvre droit à la démolition, même s’il est minime et même si le constructeur est de bonne foi.\nEn l’espèce, le mur de M. Faure dépasse de 12 centimètres. Sa bonne foi et son offre d’indemnité ne changent rien : accepter reviendrait à imposer à Jeanne une cession privée.\nIl ne s’agit pas d’un trouble anormal du voisinage : c’est l’assiette même du droit de propriété qui est atteinte.\nPar conséquent, Jeanne, propriétaire du champ, peut exiger la suppression de la partie du mur qui dépasse.'},
+{t:'À qui reviennent les pièces d’or ?',pts:6,l:8,ph:'Selon l’article 716 du Code civil, le trésor est…',bar:[[2,'Définit le trésor par ses trois conditions (art. 716)',[['cache','enfoui'],['justifie','propriete','proprietaire'],['hasard']]],[1,'Énonce le partage par moitié',[['moitie']]],[1.5,'Applique le hasard : le maçon réparait le puits, il ne cherchait pas',[['hasard'],['puits','repar','macon','pierre']]],[1.5,'Conclut : moitié à M. Diallo, moitié à Jeanne, propriétaire du fonds',[['moitie'],['diallo','macon','inventeur'],['jeanne','proprietaire du fonds','proprietaire']]]],
+mod:'Le trésor est une chose cachée ou enfouie sur laquelle personne ne peut justifier de sa propriété, et découverte par le pur effet du hasard (art. 716 C. civ.). Découvert dans le fonds d’autrui, il appartient pour moitié à l’inventeur et pour moitié au propriétaire du fonds.\nEn l’espèce, les pièces étaient cachées derrière une pierre et nul ne prouve en être propriétaire. M. Diallo réparait le puits : il n’avait pas été chargé de chercher un trésor. La découverte est due au hasard.\nJeanne est propriétaire du fonds par l’effet de la prescription. L’article 716, règle spéciale, écarte l’accession.\nPar conséquent, les pièces reviennent pour moitié à M. Diallo et pour moitié à Jeanne.'}],
+a:['544','545','716','2227','2261','2272'],j:['lingots'],piege:'Dix ans, c’est bonne foi ET juste titre. Il manque l’un des deux : le délai repasse à trente ans.'},
+{id:'B2',m:'B',ty:'com',titre:'Clément-Bayard : les piques contre le ballon',min:120,
+sujet:['Commente la décision suivante : Cass. req., 3 août 1915, Clément-Bayard.','Coquerel installe sur son terrain, voisin de celui de Clément-Bayard, des carcasses en bois de seize mètres de haut, surmontées de tiges de fer pointues. Un ballon dirigeable de Clément-Bayard s’y déchire. La cour d’appel d’Amiens, le 12 novembre 1913, condamne Coquerel à réparer le dommage et ordonne d’enlever les tiges de fer. Elle refuse de faire démolir le reste. Un pourvoi est formé, qui invoque le caractère absolu de la propriété.','La chambre des requêtes rejette le pourvoi. Le dispositif n’avait aucune utilité pour le terrain et n’avait été dressé que dans le but de nuire à Clément-Bayard. La cour d’appel a donc pu y voir un abus de droit.'],
+q:[{t:'Fiche d’arrêt : faits qualifiés, procédure, prétentions, problème de droit, solution',pts:8,l:12,ph:'En l’espèce, le propriétaire d’un terrain…',bar:[[1.5,'Faits qualifiés : un propriétaire érige un ouvrage qui endommage le bien du voisin',[['proprietaire'],['tige','carcasse','ouvrage','dispositif','pique','construction'],['ballon','dirigeable','dommage','voisin']]],[1.5,'Procédure : cour d’appel d’Amiens, pourvoi, rejet',[['appel'],['pourvoi'],['rejet']]],[1,'Prétention : la propriété est absolue (art. 544)',[['544','absolu']]],[2,'Problème de droit en termes généraux',[['\\?','si '],['propriet'],['nuire','abus','limite','utilite']]],[2,'Solution : absence d’utilité et intention de nuire caractérisent l’abus',[['utilite'],['nuire'],['abus']]]],
+mod:'Faits. Un propriétaire dresse sur son terrain des carcasses en bois surmontées de tiges de fer. Le dirigeable de son voisin s’y déchire.\nProcédure. La cour d’appel d’Amiens le condamne à réparer et ordonne l’enlèvement des tiges de fer. Un pourvoi est formé.\nPrétention. Le propriétaire peut user de son bien de la manière la plus absolue (art. 544 C. civ.) : en construisant chez lui, il ne fait qu’exercer son droit.\nProblème de droit. Un propriétaire engage-t-il sa responsabilité lorsqu’il édifie sur son terrain un ouvrage sans utilité, dans le seul but de nuire à son voisin ?\nSolution. Oui. La chambre des requêtes rejette le pourvoi : l’ouvrage n’avait aucune utilité et visait uniquement à nuire. Les juges du fond ont pu retenir un abus de droit.'},
+{t:'Sens, valeur et portée de la décision',pts:5,l:8,ph:'L’arrêt consacre l’abus du droit de propriété…',bar:[[2,'Sens : deux critères, l’un objectif (utilité), l’autre subjectif (nuire)',[['utilite'],['intention','nuire','but']]],[1.5,'Valeur : la propriété est absolue mais pas sans limite',[['absolu','544'],['limite','abus','borne']]],[1.5,'Portée : distinction avec le trouble anormal, qui se passe de faute',[['trouble'],['anormal','voisinage'],['sans faute','faute','1253','1971']]]],
+mod:'Sens. L’abus repose sur deux éléments : un critère objectif, l’absence d’utilité de l’ouvrage, et un critère subjectif, l’intention de nuire.\nValeur. L’article 544 qualifie la propriété d’absolue, tout en la soumettant aux lois et aux règlements. L’arrêt montre qu’un droit peut être détourné de sa finalité. La sanction reste mesurée : seules les tiges de fer doivent être retirées.\nPortée. L’intention de nuire est difficile à prouver. La théorie du trouble anormal du voisinage (Civ. 3e, 4 février 1971), aujourd’hui à l’article 1253 du Code civil, a pris le relais lorsque la nuisance existe sans malveillance : elle ne suppose aucune faute.'},
+{t:'Plan détaillé : deux parties, deux sous-parties, avec une idée par sous-partie',pts:7,l:12,ph:'I. …\nA. …\nB. …\nII. …',bar:[[2,'Deux parties et quatre sous-parties visibles',[['(^|\\n)\\s*i[ .)-]'],['(^|\\n)\\s*ii[ .)-]'],['(^|\\n)\\s*a[ .)-]'],['(^|\\n)\\s*b[ .)-]']]],[2,'Une partie sur les critères de l’abus',[['abus'],['utilite'],['nuire']]],[2,'Une partie sur la sanction, la portée ou le relais du trouble anormal',[['trouble','portee','sanction','relais','limite']]],[1,'Titres qualifiés, sans récit des faits',[['propriet','droit'],['abus','limite']]]],
+mod:'I. La consécration d’une limite à l’absolutisme de la propriété\nA. L’abus révélé par l’absence d’utilité pour le titulaire du droit : le critère objectif.\nB. L’abus révélé par le seul but de nuire : le critère subjectif.\nII. Une limite mesurée, complétée depuis\nA. Une sanction proportionnée : réparation du dommage et retrait des seules tiges de fer.\nB. Une portée réduite par la preuve de l’intention, d’où l’essor du trouble anormal du voisinage, qui n’exige aucune faute (art. 1253 C. civ.).'}],
+a:['544','1253'],j:['bayard','voisin71'],piege:'Abus de droit et trouble anormal ne se confondent pas. Le premier exige l’intention de nuire, le second se passe de toute faute.'},
+{id:'B3',m:'B',ty:'dis',titre:'Un droit vraiment absolu ?',min:120,
+sujet:['Sujet de dissertation : « Le droit de propriété est-il encore un droit absolu ? »','Pars de l’article 544 du Code civil. Pense à l’empiètement, à l’abus de droit, aux troubles du voisinage et aux droits réels créés par la volonté.'],
+q:[{t:'Introduction : accroche, définitions, intérêt du sujet, problématique, annonce du plan',pts:8,l:12,ph:'L’article 544 du Code civil définit la propriété comme…',bar:[[1.5,'Cite l’article 544 : jouir et disposer, de la manière la plus absolue',[['544'],['jouir'],['disposer'],['absolu']]],[2,'Définit « absolu » : exclusif, perpétuel, opposable à tous',[['exclusi'],['perpetu','opposable','imprescriptible']]],[1,'Relève la réserve des lois et règlements',[['loi'],['reglement','limite','prohib']]],[2,'Problématique formulée comme une question',[['\\?','dans quelle mesure','se demander']]],[1.5,'Annonce un plan en deux parties',[['\\(?i\\)?[ .)]','d.?abord','premier','premiere'],['\\(?ii\\)?[ .)]','ensuite','second','seconde','enfin']]]],
+mod:'« La propriété est le droit de jouir et disposer des choses de la manière la plus absolue » : l’article 544 du Code civil semble ne laisser aucune place à la limite. Il ajoute pourtant : « pourvu qu’on n’en fasse pas un usage prohibé par les lois ou par les règlements ».\nDire que la propriété est absolue, c’est dire qu’elle donne toutes les utilités de la chose, qu’elle est exclusive, opposable à tous et perpétuelle.\nLe sujet oppose l’affirmation de 1804 à deux siècles de restrictions, venues du juge comme du législateur.\nDans quelle mesure les limites apportées à la propriété ont-elles entamé son caractère absolu ?\nLa propriété demeure absolue dans son principe (I), mais son exercice est désormais encadré (II).'},
+{t:'Plan détaillé, avec textes et arrêts dans chaque sous-partie',pts:9,l:14,ph:'I. …\nA. …\nB. …\nII. …',bar:[[2,'Deux parties et quatre sous-parties visibles',[['(^|\\n)\\s*i[ .)-]'],['(^|\\n)\\s*ii[ .)-]'],['(^|\\n)\\s*a[ .)-]'],['(^|\\n)\\s*b[ .)-]']]],[2.5,'Montre la force du droit : empiètement (art. 545) ou perpétuité (art. 2227)',[['545','empiet','2227','imprescriptible','napoleon']]],[2.5,'Montre les limites : abus de droit et trouble anormal',[['abus','bayard'],['trouble','voisinage','1253']]],[2,'Utilise la liberté du propriétaire : Caquelard ou Maison de Poésie',[['caquelard','poesie','jouissance speciale','numerus']]]],
+mod:'I. Un droit absolu dans son principe\nA. Un droit exclusif et perpétuel : l’empiètement est sanctionné même minime (art. 545), et la propriété ne se perd pas par le non-usage (art. 2227 ; Ass. plén., 23 juin 1972, étang Napoléon).\nB. Un droit que le propriétaire aménage librement : Caquelard (1834) puis Maison de Poésie (2012) lui permettent de créer des droits réels non prévus par le Code.\nII. Un droit relatif dans son exercice\nA. La limite tirée du comportement : l’abus de droit sanctionne l’usage inutile et malveillant (Clément-Bayard, 1915).\nB. La limite tirée des effets : le trouble anormal du voisinage engage la responsabilité sans faute (Civ. 3e, 4 février 1971 ; art. 1253). L’image du bien n’est protégée qu’en cas de trouble anormal (Ass. plén., 7 mai 2004).'},
+{t:'Conclusion : réponse nette à la problématique et ouverture',pts:3,l:5,ph:'En définitive…',bar:[[2,'Répond à la question posée',[['absolu'],['donc','ainsi','definitive','en somme','conclusion','par consequent'],['propriet']]],[1,'Ouvre sur un enjeu juridique actuel',[['environnement','voisinage','collecti','social','logement','avenir','patrimoine']]]],
+mod:'En définitive, la propriété reste absolue par sa nature : exclusive, perpétuelle, opposable à tous. Elle ne l’est plus dans son exercice, qui s’arrête au voisin, à l’abus et à la loi. Les exigences environnementales devraient resserrer encore ce cadre.'}],
+a:['544','545','1253','2227'],j:['caquelard','bayard','voisin71','napoleon','image','poesie'],piege:'Ne récite pas une liste d’arrêts. Chaque référence doit prouver une idée du plan.'},
+{id:'L1',m:'L',ty:'cas',titre:'Les arrêtés du maire de Sainte-Aube',min:90,
+sujet:['Un essayiste controversé doit donner une conférence dans une salle de Sainte-Aube, dans trois jours. Une association annonce un rassemblement pacifique devant la salle. Le maire, qui dispose de dix policiers municipaux et peut demander l’appui de la police nationale, interdit la conférence « pour éviter tout incident ».','Le même jour, il interdit un spectacle prévu dans une discothèque : des clients paieraient pour lancer le plus loin possible une personne de petite taille. Cette personne est majeure, volontaire et bien payée. Aucun trouble n’est annoncé.'],
+q:[{t:'L’interdiction de la conférence est-elle légale ?',pts:8,l:10,ph:'Selon l’arrêt Benjamin…',bar:[[2,'Énonce le principe : la liberté est la règle, la restriction de police l’exception',[['liberte'],['regle','principe'],['exception','restriction']]],[2,'Cite Benjamin (CE, 1933) et le contrôle de proportionnalité',[['benjamin','1933'],['proportion','necessaire','adapte','moins contraignant']]],[2,'Applique : rassemblement pacifique, policiers disponibles, mesure moins contraignante possible',[['pacifique','rassemblement'],['policier','police','effectif','forces']]],[2,'Conclut : l’interdiction est illégale',[['illegal','disproportion','annul'],['interdiction','arrete','mesure']]]],
+mod:'Le maire détient un pouvoir de police pour préserver l’ordre public. Mais la liberté est la règle et la restriction de police l’exception. Depuis l’arrêt Benjamin (CE, 19 mai 1933), le juge vérifie que la mesure est adaptée, nécessaire et proportionnée : une interdiction n’est légale que si aucune mesure moins contraignante ne suffit à maintenir l’ordre.\nLa liberté d’expression est aussi protégée par l’article 11 de la Déclaration de 1789 et par l’article 10 de la Convention européenne. Elle vaut pour les idées qui heurtent, choquent ou inquiètent (CEDH, Handyside, 1976).\nEn l’espèce, le rassemblement annoncé est pacifique. Le maire dispose de policiers municipaux et peut demander l’appui de la police nationale. Un service d’ordre suffisait. L’interdiction totale repose sur un simple risque d’incident.\nPar conséquent, l’interdiction est disproportionnée, donc illégale.'},
+{t:'Quel recours permet à l’essayiste d’agir avant la conférence ?',pts:5,l:7,ph:'L’article L. 521-2 du Code de justice administrative…',bar:[[1.5,'Identifie le référé-liberté (art. L. 521-2 CJA) devant le juge administratif',[['refere.?liberte','l\\.? ?521-2']]],[1.5,'Énonce les conditions : urgence, atteinte grave et manifestement illégale',[['urgence'],['grave'],['manifestement']]],[1,'Donne le délai de 48 heures',[['48','quarante.?huit']]],[1,'Applique : conférence dans trois jours, liberté fondamentale en cause',[['trois jours','3 jours','imminen'],['expression','reunion','liberte fondamentale']]]],
+mod:'Le référé-liberté permet au juge administratif d’ordonner toute mesure nécessaire à la sauvegarde d’une liberté fondamentale (art. L. 521-2 CJA). Il suppose une urgence, et une atteinte grave et manifestement illégale à cette liberté, commise par une personne publique. Le juge statue en 48 heures.\nEn l’espèce, la conférence a lieu dans trois jours : l’urgence est établie. L’interdiction atteint gravement les libertés d’expression et de réunion. Son illégalité est manifeste, puisqu’une mesure moins contraignante suffisait.\nPar conséquent, l’essayiste doit saisir le juge des référés du tribunal administratif d’un référé-liberté pour faire suspendre l’arrêté.'},
+{t:'L’interdiction du spectacle est-elle légale, malgré l’accord de l’intéressé ?',pts:7,l:9,ph:'Selon l’arrêt Morsang-sur-Orge…',bar:[[2,'Énonce que la dignité est une composante de l’ordre public',[['dignite'],['ordre public']]],[1.5,'Cite Morsang-sur-Orge (CE, ass., 27 octobre 1995)',[['morsang','1995']]],[1,'Précise qu’aucune circonstance locale n’est exigée',[['circonstances? locale','sans trouble','absence de trouble','aucun trouble','meme en l.?absence']]],[1.5,'Applique : le consentement et la rémunération sont indifférents',[['consent','volontaire','accord'],['indifferent','peu importe','ne suffit','sans effet','ne change']]],[1,'Conclut : l’interdiction est légale',[['legal'],['interdiction','maire','arrete']]]],
+mod:'Le respect de la dignité de la personne humaine est une composante de l’ordre public. Le maire peut donc interdire une attraction qui y porte atteinte, même en l’absence de circonstances locales particulières (CE, ass., 27 octobre 1995, Commune de Morsang-sur-Orge).\nEn l’espèce, le spectacle utilise une personne comme un projectile en raison de son handicap physique. Aucun trouble n’est annoncé, mais cela est sans incidence. Le consentement de l’intéressé et sa rémunération sont également indifférents : la dignité protège la personne, y compris contre sa propre renonciation.\nPar conséquent, l’interdiction du spectacle est légale. Le contraste avec la conférence est net : l’atteinte à la dignité est ici certaine, alors que le trouble y était seulement hypothétique.'}],
+a:['L. 521-2','DDHC 11','CEDH 10'],j:['benjamin','morsang','handyside'],piege:'Ne réponds pas « illégal parce que liberté ». Ce que le correcteur attend, c’est la recherche d’une mesure moins contraignante.'},
+{id:'L2',m:'L',ty:'com',titre:'Benjamin : la règle et l’exception',min:120,
+sujet:['Commente la décision suivante : CE, 19 mai 1933, Benjamin.','M. Benjamin doit donner une conférence littéraire à Nevers. Des syndicats d’instituteurs, qu’il a tournés en ridicule, annoncent qu’ils s’y opposeront. Le maire interdit la réunion en invoquant le maintien de l’ordre. M. Benjamin demande au Conseil d’État d’annuler l’interdiction.','Le Conseil d’État lui donne raison. Le maire doit concilier le maintien de l’ordre avec le respect de la liberté de réunion. Or les troubles redoutés n’étaient pas d’une gravité telle qu’il ne puisse maintenir l’ordre par des mesures de police, sans interdire la conférence.'],
+q:[{t:'Fiche d’arrêt : faits qualifiés, procédure, prétentions, problème de droit, solution',pts:8,l:12,ph:'En l’espèce, un maire interdit…',bar:[[1.5,'Faits qualifiés : une autorité de police interdit une réunion par crainte de troubles',[['maire'],['interdi'],['conference','reunion'],['trouble','ordre']]],[1,'Procédure : recours en annulation devant le Conseil d’État',[['conseil d.?etat'],['annul','recours']]],[1.5,'Prétentions : maintien de l’ordre contre liberté de réunion',[['ordre'],['liberte'],['reunion']]],[2,'Problème de droit en termes généraux',[['\\?','si '],['maire','police','autorite'],['reunion','liberte'],['trouble','ordre']]],[2,'Solution : annulation, l’ordre pouvait être maintenu autrement',[['annul'],['mesure','police'],['gravite','maintenir','maintenu','moins']]]],
+mod:'Faits. Un maire interdit une conférence littéraire, parce que des opposants annoncent vouloir la perturber.\nProcédure. Le conférencier demande au Conseil d’État d’annuler l’interdiction.\nPrétentions. Le maire invoque son devoir de maintenir l’ordre. Le requérant invoque la liberté de réunion.\nProblème de droit. L’autorité de police peut-elle interdire une réunion au seul motif qu’elle risque de provoquer des troubles ?\nSolution. Non, si l’ordre peut être maintenu autrement. Le Conseil d’État annule l’interdiction : les troubles redoutés n’étaient pas d’une gravité telle que le maire ne puisse y faire face par des mesures de police moins radicales.'},
+{t:'Sens, valeur et portée de la décision',pts:5,l:8,ph:'Le Conseil d’État soumet la police administrative à…',bar:[[2,'Sens : un contrôle entier de la nécessité et de la proportionnalité',[['controle'],['proportion','necess','adapt']]],[1.5,'Valeur : protège la liberté sans désarmer l’autorité de police',[['liberte'],['ordre','police'],['concili','equilibre','protec']]],[1.5,'Portée : principe toujours appliqué, y compris en référé-liberté ; dignité dans Morsang',[['521-2','refere','morsang','aujourd','toujours','encore','jurisprudence']]]],
+mod:'Sens. Le juge ne se contente pas de vérifier qu’un risque existe. Il recherche si l’interdiction était nécessaire et proportionnée au trouble. La liberté est la règle, la restriction de police l’exception.\nValeur. L’arrêt concilie les deux exigences : le maire garde ses pouvoirs, mais il doit d’abord protéger l’exercice de la liberté. L’opposition d’un groupe ne suffit pas à faire taire un orateur.\nPortée. Le contrôle de proportionnalité est devenu la méthode du juge en matière de police. Il se prolonge dans l’urgence avec le référé-liberté (art. L. 521-2 CJA). L’arrêt Morsang-sur-Orge (1995) enrichit l’ordre public d’une composante immatérielle, la dignité.'},
+{t:'Plan détaillé : deux parties, deux sous-parties, avec une idée par sous-partie',pts:7,l:12,ph:'I. …\nA. …\nB. …\nII. …',bar:[[2,'Deux parties et quatre sous-parties visibles',[['(^|\\n)\\s*i[ .)-]'],['(^|\\n)\\s*ii[ .)-]'],['(^|\\n)\\s*a[ .)-]'],['(^|\\n)\\s*b[ .)-]']]],[2,'Une partie sur la conciliation entre ordre public et liberté',[['ordre'],['liberte'],['concili','police','reunion']]],[2,'Une partie sur le contrôle du juge et sa portée',[['controle','proportion'],['juge','portee','conseil']]],[1,'Titres qualifiés, sans récit des faits',[['necess','proportion','exception','liberte']]]],
+mod:'I. La conciliation imposée entre l’ordre public et la liberté de réunion\nA. Un pouvoir de police reconnu au maire : prévenir les troubles reste sa mission.\nB. Une liberté érigée en règle : la seule crainte de troubles ne justifie pas l’interdiction.\nII. Un contrôle approfondi du juge sur la mesure de police\nA. La recherche d’une mesure moins contraignante : l’interdiction n’est qu’un dernier recours.\nB. Une méthode durable : le contrôle de proportionnalité irrigue encore le contentieux des libertés, jusqu’au référé-liberté.'}],
+a:['L. 521-2','DDHC 11'],j:['benjamin','morsang'],piege:'L’arrêt n’interdit pas d’interdire. Il exige que ce soit le dernier moyen disponible.'},
+{id:'L3',m:'L',ty:'dis',titre:'Qui garde nos libertés ?',min:120,
+sujet:['Sujet de dissertation : « Le juge judiciaire est-il le seul gardien des libertés ? »','Pars de l’article 66 de la Constitution. Confronte-le au rôle du juge administratif et à celui du Conseil constitutionnel.'],
+q:[{t:'Introduction : accroche, définitions, intérêt du sujet, problématique, annonce du plan',pts:8,l:12,ph:'« Nul ne peut être arbitrairement détenu »…',bar:[[2,'Cite l’article 66 : l’autorité judiciaire, gardienne de la liberté individuelle',[['66'],['judiciaire'],['liberte individuelle']]],[2,'Distingue la liberté individuelle des autres libertés',[['individuelle'],['detention','detenu','surete','autres libertes','expression','publiques']]],[1,'Annonce les autres juges : administratif, constitutionnel',[['administrati'],['constitutionnel']]],[1.5,'Problématique formulée comme une question',[['\\?','dans quelle mesure','se demander']]],[1.5,'Annonce un plan en deux parties',[['\\(?i\\)?[ .)]','d.?abord','premier','premiere'],['\\(?ii\\)?[ .)]','ensuite','second','seconde','enfin']]]],
+mod:'« Nul ne peut être arbitrairement détenu. » L’article 66 de la Constitution confie à l’autorité judiciaire, gardienne de la liberté individuelle, le soin d’assurer le respect de ce principe.\nLa liberté individuelle s’entend ici au sens strict : la protection contre les privations de liberté, comme la garde à vue, la détention ou la rétention. Elle se distingue des autres libertés, telles que l’expression, la réunion ou la manifestation.\nLe texte semble désigner un gardien unique. Pourtant, le juge administratif et le Conseil constitutionnel protègent eux aussi les libertés.\nLe juge judiciaire a-t-il encore le monopole de cette protection ?\nIl garde un rôle propre en matière de liberté individuelle (I), mais il partage la protection des autres libertés (II).'},
+{t:'Plan détaillé, avec textes et décisions dans chaque sous-partie',pts:9,l:14,ph:'I. …\nA. …\nB. …\nII. …',bar:[[2,'Deux parties et quatre sous-parties visibles',[['(^|\\n)\\s*i[ .)-]'],['(^|\\n)\\s*ii[ .)-]'],['(^|\\n)\\s*a[ .)-]'],['(^|\\n)\\s*b[ .)-]']]],[2,'Traite le rôle du juge judiciaire : art. 66, détention ou rétention',[['66'],['detention','retention','privation','garde a vue']]],[2.5,'Traite le juge administratif : Benjamin et référé-liberté',[['benjamin','proportion'],['521-2','refere']]],[2.5,'Traite le Conseil constitutionnel : QPC (art. 61-1) avec un exemple',[['61-1','qpc','constitutionnel'],['1172','retention','sren','866','2010-13','duplomb','891','censur']]]],
+mod:'I. Un gardien désigné pour la liberté individuelle\nA. Un fondement constitutionnel : l’article 66 vise les privations de liberté.\nB. Une compétence qui s’impose au législateur : le Conseil constitutionnel censure les garanties insuffisantes en matière de rétention sur le fondement de l’article 66 (2025-1172 QPC, 16 octobre 2025).\nII. Une protection partagée pour les autres libertés\nA. Le juge administratif : contrôle de proportionnalité des mesures de police (Benjamin, 1933), et référé-liberté en 48 heures (art. L. 521-2 CJA).\nB. Le juge constitutionnel : contrôle a priori (art. 61), qui a censuré le délit d’outrage en ligne (2024-866 DC), et question prioritaire de constitutionnalité (art. 61-1), ouverte à tout justiciable. La Cour européenne complète cette protection (Handyside, 1976).'},
+{t:'Conclusion : réponse nette à la problématique et ouverture',pts:3,l:5,ph:'En définitive…',bar:[[2,'Répond à la question posée',[['judiciaire'],['seul','monopole','unique','partag'],['liberte']]],[1,'Ouvre sur un enjeu juridique',[['dialogue','europ','constitutionnel','coherence','urgence','avenir']]]],
+mod:'En définitive, le juge judiciaire n’est pas le seul gardien des libertés. Il l’est pour la liberté individuelle au sens de l’article 66, et partage les autres avec le juge administratif et le Conseil constitutionnel. L’enjeu est désormais la cohérence entre ces juges, sous le regard de la Cour européenne.'}],
+a:['61','61-1','66','L. 521-2'],j:['benjamin','handyside','sren','reten'],piege:'« Liberté individuelle » n’est pas « libertés individuelles ». L’article 66 vise la privation de liberté.'}
+];
+
 /* ═══ MOTEUR AUDIO SYNTHÉTISÉ (Web Audio API, aucun fichier) ═══ */
 const Son=(()=>{let C,mus,sfx,master,noise,timer,next=0,pas=0,mode='enquete',on={m:false,s:true};
 const hz=n=>440*Math.pow(2,(n-69)/12);
@@ -9189,7 +9558,7 @@ const avatar=(cle,emo)=>`<div class="avatar">${perso(cle,emo||'calme')}</div>`;
 /* ═══ COMPTES : un compte = un personnage + une progression ═══
    Copie locale dans localStorage (leparquet.c.<id>), copie en ligne quand la page tourne sur claude.ai. */
 const CLE='leparquet.v1',CC='leparquet.c.',CA='leparquet.actif';
-const VIDE=()=>({v:1,xp:0,serie:0,serieMax:0,done:{},vies:{1:3,2:3,3:3,4:3},traps:{},th:{},jour:{},joursSuite:0,dernierJour:'',badges:[],clin:0,opt:{m:false,s:true,chrono:false,libre:false},vuClin:[]});
+const VIDE=()=>({v:1,xp:0,serie:0,serieMax:0,done:{},vies:{1:3,2:3,3:3,4:3},traps:{},th:{},jour:{},joursSuite:0,dernierJour:'',badges:[],part:{},clin:0,opt:{m:false,s:true,chrono:false,libre:false},vuClin:[]});
 const PEAUX=[['#fbe0cd','Porcelaine'],['#f3cdb0','Claire'],['#e8b995','Beige'],['#dba67c','Miel'],['#cb9166','Dorée'],['#b87c50','Olive foncé'],['#9d6640','Caramel'],['#7d4c2e','Brune'],['#5e3721','Ébène clair'],['#42261a','Ébène']];
 const CHEV=[['#17141c','Noir'],['#2c1c15','Brun noir'],['#4d2f1e','Châtain foncé'],['#7a4c2a','Châtain'],['#a87940','Blond foncé'],['#d9b566','Blond'],['#efe0b5','Platine'],['#a1421f','Roux'],['#6b1c2c','Bordeaux'],['#a9b0bd','Gris'],['#2f6fae','Bleu'],['#c2558f','Rose']];
 const YEUX=[['#2a1a12','Noirs'],['#5b371d','Marron'],['#8a5f2a','Noisette'],['#c08a2e','Ambre'],['#4d7a45','Verts'],['#3f78b5','Bleus'],['#75838f','Gris']];
@@ -9206,13 +9575,14 @@ function propreE(s){const d=VIDE();if(!s||typeof s!=='object')return d;const G=1
  for(const[k,v]of obj(s.traps))if(/^[1-7]$/.test(k))d.traps[k]={n:num(v.n,0,G),ok:num(v.ok,0,G)};
  for(const[k,v]of obj(s.th))d.th[txt(k)]={ok:num(v.ok,0,G),ko:num(v.ko,0,G),c:['P','B','L'].includes(v.c)?v.c:'P'};
  for(const[k,v]of obj(s.jour))if(jr.test(k))d.jour[k]={id:txt(v.id).slice(0,4),ok:!!v.ok,note:num(v.note,0,20)};
+ for(const[k,v]of obj(s.part))if(/^[PBL][1-3]$/.test(k))d.part[k]={d:[0,1,2].map(i=>String(v.d?.[i]??'').slice(0,6000)),s:num(v.s,0,1e6),m:num(v.m,0,9e15),note:v.note==null?null:num(v.note*2,0,40)/2,nb:num(v.nb,0,999)};
  if(Array.isArray(s.badges))d.badges=[...new Set(s.badges.map(txt))].slice(0,60);if(Array.isArray(s.vuClin))d.vuClin=s.vuClin.map(txt).slice(0,25);for(const k in d.opt)if(s.opt&&k in s.opt)d.opt[k]=!!s.opt[k];return d}
 function propreC(c){if(!c||typeof c!=='object'||!/^[a-z0-9]{6,16}$/.test(c.id))return null;const b={v:1,id:c.id,maj:num(c.maj,0,9e15),rz:num(c.rz,0,1e6)};return c.mort?{...b,mort:1}:{...b,p:propreP(c.p),E:propreE(c.E)}}
 const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(a=>[a,v[a]])):v);
 /* Deux copies du même compte : on garde le meilleur des deux, jamais la perte */
 function fusion(a,b){if(a.mort)return a;if(b.mort)return b;let[n,o]=a.maj>b.maj||(a.maj===b.maj&&canon(a)>=canon(b))?[a,b]:[b,a];if(n.rz!==o.rz)return{...n,rz:Math.max(n.rz,o.rz),E:n.rz>o.rz?n.E:o.E};
  const N=n.E,O=o.E,E={...N},mx=(x,y,f)=>{const r={...y,...x};for(const k in r)if(x[k]&&y[k])r[k]=f(x[k],y[k]);return r};for(const k of['xp','serieMax','clin'])E[k]=Math.max(N[k],O[k]);
- E.done=mx(N.done,O.done,(x,y)=>({...x,note:Math.max(x.note,y.note),e:Math.max(x.e,y.e)}));E.traps=mx(N.traps,O.traps,(x,y)=>({n:Math.max(x.n,y.n),ok:Math.max(x.ok,y.ok)}));E.th=mx(N.th,O.th,(x,y)=>({c:x.c,ok:Math.max(x.ok,y.ok),ko:Math.max(x.ko,y.ko)}));E.jour={...O.jour,...N.jour};
+ E.done=mx(N.done,O.done,(x,y)=>({...x,note:Math.max(x.note,y.note),e:Math.max(x.e,y.e)}));E.traps=mx(N.traps,O.traps,(x,y)=>({n:Math.max(x.n,y.n),ok:Math.max(x.ok,y.ok)}));E.th=mx(N.th,O.th,(x,y)=>({c:x.c,ok:Math.max(x.ok,y.ok),ko:Math.max(x.ko,y.ko)}));E.jour={...O.jour,...N.jour};E.part=mx(N.part,O.part,(x,y)=>{const r=x.m>=y.m?x:y;return{...r,note:x.note==null?y.note:y.note==null?x.note:Math.max(x.note,y.note),nb:Math.max(x.nb,y.nb)}});
  if(O.dernierJour>N.dernierJour){E.dernierJour=O.dernierJour;E.joursSuite=O.joursSuite}else if(O.dernierJour===N.dernierJour)E.joursSuite=Math.max(N.joursSuite,O.joursSuite);E.badges=[...new Set([...N.badges,...O.badges])];return{...n,E}}
 /* ─── Copie locale ─── */
 let saveOK=true,COMPTES=[],CPT=null,E=VIDE();
@@ -9297,6 +9667,32 @@ function clicCompte(d){if(d.jouer){const c=COMPTES.find(x=>x.id===d.jouer);if(!c
 document.addEventListener('input',e=>{if(e.target.id==='at-nom'&&BR){BR.p.nom=e.target.value;$('.at-pl').textContent=e.target.value.trim()||'Ton nom ici';$('#at-msg').textContent=''}});
 document.addEventListener('change',async e=>{if(e.target.id==='imp-f'&&e.target.files[0]){const f=e.target.files[0];if(f.size>3e6){$('#imp-msg').textContent='Ce fichier n’est pas une sauvegarde du jeu.';return}restaure(await f.text())}});
 
+/* ═══ SALLE D'EXAMEN ═══ copie rédigée, brouillon gardé, barème pré-coché puis ajusté par l'élève */
+let PAR=null;
+const fr=n=>String(n).replace('.',',');
+const mots=t=>(t.trim().match(/\S+/g)||[]).length;
+const etatPart=id=>E.part[id]||(E.part[id]={d:['','',''],s:0,m:0,note:null,nb:0});
+function vPartiels(){rendre(entete('partiels')+`<main class="page"><h1>Partiels blancs</h1><p class="chapo">Sujets inédits à rédiger comme le jour J. Ton brouillon s’enregistre pendant que tu écris, et tu compares ensuite ta copie au barème et au corrigé.</p>${Object.keys(MAT).map(m=>`<h2>${MAT[m]}</h2><div class="cartes">${PARTIELS.filter(p=>p.m===m).map(p=>{const s=E.part[p.id],b=s&&s.d.some(x=>x.trim());return`<button class="carte tilt" data-part="${p.id}"><span class="c-h"><small>${TYPES[p.ty][0]}</small>${s&&s.note!=null?`<b>${fr(s.note)}/20</b>`:''}</span><strong>${T(p.titre)}</strong><span class="c-f">Durée conseillée : ${p.min===90?'1 h 30':'2 h'}</span><span class="c-b"><span>${s&&s.note!=null?'Corrigé':b?'Brouillon en cours':'À rédiger'}</span>${ic('fleche')}</span></button>`}).join('')}</div>`).join('')}</main>`,'v-partiels')}
+function fermeCopie(){if(!PAR)return;clearInterval(PAR.tic);if(PAR.t){clearTimeout(PAR.t);sauve()}PAR=null}
+const consigne=p=>`<article class="parchemin sujet"><header><small>${MAT[p.m]}, ${TYPES[p.ty][0].toLowerCase()}, sur 20 points</small><h1>${T(p.titre)}</h1></header>${p.sujet.map(x=>`<p class="faits">${T(x)}</p>`).join('')}<p class="cons">${T(TYPES[p.ty][1])} Aucun mémento, comme le jour J.</p></article>`;
+function ouvreCopie(id){aller('partiels');const p=PARTIELS.find(x=>x.id===id),s=etatPart(id);PAR={p};VUE='copie';rendre(entete('partiels')+`<main class="page exam">${consigne(p)}<div class="copie"><div class="cp-h"><div class="chr2">${ic('chrono')}<b id="p-chr"></b></div><span id="p-etat" class="msg" aria-live="polite">Brouillon enregistré au fur et à mesure.</span></div>${p.q.map((q,i)=>`<section class="pq"><label for="c-${i}"><b>${p.ty==='cas'?`Question ${i+1}`:`Partie ${i+1}`}</b><span>${T(q.t)}</span><em>${q.pts} points</em></label><textarea id="c-${i}" data-copie="${i}" rows="${q.l}" maxlength="6000" placeholder="${esc(q.ph)}">${esc(s.d[i])}</textarea><small class="cpt" id="n-${i}"></small></section>`).join('')}<div class="cta gche"><button class="btn or gros" data-a="rendre">${ic('marteau')}<span>Rendre ma copie</span></button><button class="btn" data-go="partiels">Continuer plus tard</button></div><p id="p-msg" class="msg ko" aria-live="polite"></p></div></main>`,'v-copie');
+ const aff=()=>{const r=p.min*60-s.s,a=Math.abs(r),h=Math.floor(a/3600),z=$('#p-chr');z.textContent=(r<0?'+ ':'')+h+' h '+String(Math.floor(a%3600/60)).padStart(2,'0')+(r<0?' de dépassement':' restantes');z.parentNode.classList.toggle('vite',r<600)};aff();PAR.tic=setInterval(()=>{if(document.hidden)return;s.s++;aff()},1000);p.q.forEach((_,i)=>compteMots(i))}
+const compteMots=i=>{const n=mots($('#c-'+i).value);$('#n-'+i).textContent=n+' mot'+(n>1?'s':'')};
+document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.copie;if(i===undefined||!PAR)return;const s=etatPart(PAR.p.id);s.d[+i]=e.target.value;s.m=Date.now();compteMots(i);$('#p-msg').textContent='';clearTimeout(PAR.t);PAR.t=setTimeout(()=>{if(!PAR)return;PAR.t=0;sauve();$('#p-etat').textContent=saveOK?'Brouillon enregistré.':'Ce navigateur refuse la sauvegarde : copie ton texte ailleurs.'},700)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.crit;if(k===undefined||!PAR)return;PAR.on[k]=e.target.checked;Son.j('page');majNote()});
+/* Pré-correction : un critère est coché si tous ses groupes de mots-clés figurent dans la réponse */
+const reperes=(q,t)=>{const x=norm(t),ok=mots(t)>=8;return q.bar.map(c=>ok&&c[2].every(g=>g.some(w=>new RegExp(w).test(x))))};
+const notePart=()=>PAR.p.q.reduce((s,q,i)=>s+q.bar.reduce((a,c,j)=>a+(PAR.on[i+'-'+j]?c[0]:0),0),0);
+function majNote(){$('#p-note').textContent=fr(notePart());PAR.p.q.forEach((q,i)=>{$('#s-'+i).textContent=fr(q.bar.reduce((a,c,j)=>a+(PAR.on[i+'-'+j]?c[0]:0),0))+' / '+q.pts})}
+function corrige(){const p=PAR.p,s=etatPart(p.id);clearInterval(PAR.tic);clearTimeout(PAR.t);PAR.t=0;sauve();PAR.on={};p.q.forEach((q,i)=>reperes(q,s.d[i]).forEach((v,j)=>{PAR.on[i+'-'+j]=v}));Son.j('tampon');
+ rendre(entete('partiels')+`<main class="page corrige"><h1>Correction</h1><p class="chapo">${T(p.titre)}. Le jeu a coché ce qu’il a repéré grâce à des mots-clés. Il peut se tromper : relis ta copie face au corrigé, puis coche ou décoche honnêtement.</p>
+<div class="p-tot"><div class="note20"><b id="p-note"></b><span>/20<br>note de partiel</span></div><p>${T(p.piege)}</p></div>
+${p.q.map((q,i)=>`<section class="pc-q"><h2>${T(q.t)}<em id="s-${i}"></em></h2><div class="pc-g"><div class="ta"><h3>Ta copie</h3><p>${s.d[i].trim()?T(s.d[i]):'Tu n’as rien écrit ici.'}</p></div><div class="ta co"><h3>Corrigé</h3><p>${T(q.mod)}</p></div></div><fieldset class="bareme"><legend>Barème</legend>${q.bar.map((c,j)=>`<label class="bloc"><input type="checkbox" data-crit="${i}-${j}" ${PAR.on[i+'-'+j]?'checked':''}><span>${T(c[1])}</span><b>${fr(c[0])} pt${c[0]>1?'s':''}</b></label>`).join('')}</fieldset></section>`).join('')}
+<h2>Références du sujet</h2><ul class="refs col2">${p.a.map(refArt).join('')}${p.j.map(refJur).join('')}</ul><div class="cta"><button class="btn or gros" data-a="validep">${ic('marteau')}<span>Valider ma note</span></button><button class="btn" data-part="${p.id}">Reprendre ma copie</button></div></main>`,'v-corr');VUE='corrige';majNote()}
+const ACTP={rendre(){const s=etatPart(PAR.p.id),v=PAR.p.q.filter((q,i)=>mots(s.d[i])<8).length;if(v===PAR.p.q.length){$('#p-msg').textContent='Ta copie est vide. Rédige au moins une réponse avant de la rendre.';$('#c-0').focus();return}if(v){modale(`<h2>Rendre la copie ?</h2><p>${v} réponse${v>1?'s sont presque vides':' est presque vide'}. Tu ne marqueras pas de points dessus.</p><div class="cta"><button class="btn or" data-a="rendok">Rendre</button><button class="btn" data-a="fermer">Continuer à écrire</button></div>`);return}corrige()},
+rendok(){fermeModale();corrige()},
+validep(){const p=PAR.p,s=etatPart(p.id),n=notePart(),av=s.note,g=grade(),x=Math.max(0,Math.round((n-(av||0))*8));s.note=Math.max(n,av||0);s.nb++;s.m=Date.now();s.s=0;E.xp+=x;sauve();const pr=grade()>g?monGrade():'';Son.j(n>=10?'victoire':'defaite');aller('partiels');modale(`<h2>${fr(n)}/20 enregistré</h2><p>${n>=16?'Très bonne copie.':n>=10?'La moyenne est là. Reprends les critères non cochés.':'Sous la moyenne : relis le corrigé, puis recommence le sujet dans quelques jours.'} ${x?'+'+x+' XP.':'Ta meilleure note reste '+fr(s.note)+'/20.'} ${pr?'Promotion : '+pr+'.':''}</p><div class="cta"><button class="btn or" data-a="fermer">Continuer</button></div>`)}};
+
 /* ═══ ÉTAT ET SAUVEGARDE ═══ */
 const GRADES=[[0,'Auditeur de justice'],[400,'Substitut'],[1400,'Procureur adjoint'],[3000,'Procureur de la République'],[5000,'Avocat général']];
 const MAT={P:'Droit pénal général',B:'Droit des biens',L:'Libertés fondamentales'};
@@ -9320,7 +9716,7 @@ code:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5
 alerte:'<path d="M12 3 2 20h20zM12 10v4M12 17v.5"/>',bilan:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',etoile:'<path d="m12 2.5 2.9 6.2 6.6.8-4.9 4.6 1.3 6.7L12 17.5l-5.9 3.3 1.3-6.7L2.500 9.5l6.600-.8z"/>',
 cadenas:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',note:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',son:'<path d="M11 5 6 9H2v6h4l5 4zM15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/>',
 x:'<path d="M5 5l14 14M19 5 5 19"/>',doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/>',cam:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 11 6-4v10l-6-4z"/>',tel:'<rect x="6" y="2" width="12" height="20" rx="2.500"/><path d="M11 18h2"/>',mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/>',plan:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
-ok:'<path d="m4 12 5 6L20 6"/>',flamme:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z"/>',lune:'<path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/>',fleche:'<path d="M5 12h14M13 6l6 6-6 6"/>',chrono:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',regl:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',copie:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'};
+ok:'<path d="m4 12 5 6L20 6"/>',flamme:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z"/>',lune:'<path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/>',fleche:'<path d="M5 12h14M13 6l6 6-6 6"/>',chrono:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',regl:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',plume:'<path d="M12 20h9M16.5 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4z"/>',copie:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const etoiles=(n,c='')=>`<span class="etoiles ${c}" role="img" aria-label="${n} étoile${n>1?'s':''} sur 3">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}">${ic('etoile')}</i>`).join('')}</span>`;
 const lf=q=>'https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query='+encodeURIComponent(q);
@@ -9353,7 +9749,7 @@ function sort(){$$('#perso .acteur').forEach(e=>e.remove());ACT={r:null,e:null}}
 /* ═══ RÉGLAGES ET BARRES ═══ */
 const btnSon=()=>`<button class="rond ${E.opt.m?'on':''}" data-a="mus" aria-pressed="${E.opt.m}" title="Musique">${ic('note')}<span>Musique ${E.opt.m?'ON':'OFF'}</span></button><button class="rond ${E.opt.s?'on':''}" data-a="sfx" aria-pressed="${E.opt.s}" title="Effets sonores">${ic('son')}<span>SFX ${E.opt.s?'ON':'OFF'}</span></button>`;
 const majSon=()=>{$$('.sons').forEach(e=>e.innerHTML=btnSon())};
-const OUT=[['code','code','Code Express'],['cartes','cartes','Flashcards'],['alertes','alerte','Mes Alertes de Partiel'],['bilan','bilan','Bilan et export']];
+const OUT=[['partiels','plume','Partiels blancs'],['code','code','Code Express'],['cartes','cartes','Flashcards'],['alertes','alerte','Mes Alertes de Partiel'],['bilan','bilan','Bilan et export']];
 const nav=a=>`<nav class="outils" aria-label="Outils de révision">${OUT.map(o=>`<button data-go="${o[0]}" class="${a===o[0]?'actif':''}" ${a===o[0]?'aria-current="page"':''}>${ic(o[1])}<span>${o[2]}</span></button>`).join('')}</nav>`;
 const entete=a=>`<header class="entete"><button class="logo" data-go="menu">${ic('balance')}<span>Le Parquet<small>Verdict de droit</small></span></button>${nav(a)}<div class="sons">${btnSon()}</div>${CPT?`<button class="moi ${a==='comptes'?'on':''}" data-go="comptes" aria-label="Mes comptes : ${esc(CPT.p.nom)}" title="Mes comptes">${avatar('pro','calme')}<span>${esc(CPT.p.nom)}</span></button>`:''}</header>`;
 /* ═══ PROGRESSION ═══ */
@@ -9367,15 +9763,16 @@ const affJour=()=>{const n=numJour(),b=Math.floor(n/7),p=x=>mel([0,1,2,3,4,5,6],
 /* ═══ ÉCRANS ═══ */
 const ui=$('#ui');let VUE='menu';
 function rendre(h,cl=''){ui.className='vue '+cl;ui.innerHTML=h;ui.scrollTop=0;if(!CALME)$$('[data-in]',ui).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(26px) rotateX(-9deg)'},{opacity:1,transform:'none'}],{duration:520,delay:i*55,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'}))}
-function aller(v){if(v!=='perso'&&v!=='comptes'&&!(CPT&&CPT.p.nom))v='perso';if(v!=='perso')BR=null;if(RUN){RUN.tuer();RUN=null}sort();lignes(0);$('#hud').innerHTML='';$('#hud').className='';$('#tiroir').className='';$('#modale').className='';VUE=v;tension(0);document.body.dataset.jeu='';Son.theme('menu');cam(v==='menu'?'menu':'plafond',{cut:v==='menu'});({menu:vMenu,code:vCode,cartes:vCartes,alertes:vAlertes,bilan:vBilan,rapport:vRapport,comptes:vComptes,perso:vPerso}[v]||vMenu)()}
+function aller(v){fermeCopie();if(v!=='perso'&&v!=='comptes'&&!(CPT&&CPT.p.nom))v='perso';if(v!=='perso')BR=null;if(RUN){RUN.tuer();RUN=null}sort();lignes(0);$('#hud').innerHTML='';$('#hud').className='';$('#tiroir').className='';$('#modale').className='';VUE=v;tension(0);document.body.dataset.jeu='';Son.theme('menu');cam(v==='menu'?'menu':'plafond',{cut:v==='menu'});({menu:vMenu,code:vCode,cartes:vCartes,alertes:vAlertes,bilan:vBilan,rapport:vRapport,partiels:vPartiels,comptes:vComptes,perso:vPerso}[v]||vMenu)()}
 function vMenu(){const g=grade(),n=GRADES[g+1],b=GRADES[g][0],w=n?Math.round((E.xp-b)/(n[0]-b)*100):100,j=affJour(),dj=E.jour[jourLocal()],finis=AFFAIRES.filter(a=>E.done[a.id]).length;
 rendre(entete()+`<main class="menu">
 <section class="hero" data-in><div class="hero-txt"><h1>Le Parquet<em>Verdict de droit</em></h1><p>Qualifie, démontre, conclus. Une erreur d’article et le coupable rentre chez lui.</p><button class="btn or gros" data-a="suite">${ic('marteau')}<span>${EPIS.some(e=>E.done[e.id])?'Reprendre l’audience':'Ouvrir la première audience'}</span></button></div>
 <div class="tableau tilt"><div class="tb-id">${avatar('pro','confiant')}<div><strong class="tb-n">${T(CPT.p.nom)}</strong><b class="tb-g">${monGrade()}</b><span>${n?`${n[0]-E.xp} XP avant ${gradeNom(g+1,CPT.p.civ)}`:'Sommet de la hiérarchie atteint'}</span><button class="lien pt" data-modif="${CPT.id}">Modifier mon personnage</button></div></div><div class="xp" role="progressbar" aria-valuenow="${w}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression vers le grade suivant"><i style="width:${w}%"></i></div>
 <dl><div><dt>XP</dt><dd>${E.xp}</dd></div><div><dt>Bonnes réponses d’affilée</dt><dd>${E.serie}<small>record ${E.serieMax}</small></dd></div><div><dt>Jours d’affilée</dt><dd>${suiteJours()}</dd></div><div><dt>Progression</dt><dd>${pct()}<small>%</small></dd></div></dl></div></section>
 <section class="jour tilt" data-in><div class="jour-g"><h2>Affaire du jour <span>Difficulté extrême</span></h2><h3>${T(j.titre)}</h3><p>${T(j.faits.split('. ')[0])}…</p><ul><li>${ic('chrono')}3 minutes</li><li>${ic('cadenas')}Aucun mémento</li><li>${ic('alerte')}Une erreur fatale arrête tout</li><li>${ic('etoile')}XP x3 et badge exclusif</li></ul></div><div class="jour-d">${dj?`<div class="fait ${dj.ok?'ok':'ko'}"><strong>${dj.ok?'Affaire gagnée':'Affaire perdue'}</strong><span>${dj.note}/20 aujourd’hui</span></div><button class="btn" data-a="jour">Rejouer sans gain</button>`:`<button class="btn rouge gros" data-a="jour">${ic('lune')}<span>Entrer dans le cauchemar</span></button>`}<small>Nouveau dossier chaque jour à minuit</small></div></section>
+<section class="part-b" data-in><div><h2>Partiels blancs</h2><p>Cas pratique, commentaire d’arrêt, dissertation : ${PARTIELS.length} sujets à rédiger, avec barème et corrigé.</p></div><div class="part-n">${Object.keys(MAT).map(m=>{const l=PARTIELS.filter(x=>x.m===m&&E.part[x.id]?.note!=null);return`<span class="tag m${m}">${MAT[m]} : ${l.length}/3</span>`}).join('')}</div><button class="btn or gros" data-go="partiels">${ic('plume')}<span>Entrer en salle d’examen</span></button></section>
 ${CHAP.map(c=>{const o=chOuvert(c.n),eps=EPIS.filter(e=>e.ch===c.n),tot=eps.reduce((s,e)=>s+(E.done[e.id]?.e||0),0);return`<section class="chap ${o?'':'clos'} m${c.mat}" data-in><div class="chap-t"><span class="num">${c.n}</span><div><h2>${T(c.titre)}</h2><p>${T(c.sous)}</p></div><div class="chap-r">${o?`<span class="vies" aria-label="${E.vies[c.n]} rappels à l’ordre restants">${vies(E.vies[c.n])}</span><span>${tot}/${eps.length*3} étoiles</span>`:`${ic('cadenas')}<span>Valide les 3 niveaux du chapitre ${c.n-1}</span>`}</div></div><div class="cartes">${eps.map(e=>carte(e)).join('')}</div></section>`}).join('')}
-<section class="bas" data-in><button class="btn" data-go="rapport" ${finis?'':'disabled'}>${ic('doc')}<span>Rapport du Garde des Sceaux (${finis}/5 affaires)</span></button><label class="coche"><input type="checkbox" id="o-chrono" ${E.opt.chrono?'checked':''}><span>Chrono de 45 s sur les QCM</span></label><label class="coche"><input type="checkbox" id="o-libre" ${E.opt.libre?'checked':''}><span>Mode révision : tout déverrouiller</span></label><button class="lien" data-go="comptes">Mes comptes et ma sauvegarde</button><button class="lien" data-a="raz">Effacer ma progression</button>${saveOK?'':'<p class="avert">Ce navigateur refuse la sauvegarde locale : ta progression sera perdue à la fermeture. Garde une copie de secours depuis « Mes comptes ».</p>'}</section></main>`,'v-menu')}
+<section class="bas" data-in><div class="sons sons-b">${btnSon()}</div><button class="btn" data-go="rapport" ${finis?'':'disabled'}>${ic('doc')}<span>Rapport du Garde des Sceaux (${finis}/5 affaires)</span></button><label class="coche"><input type="checkbox" id="o-chrono" ${E.opt.chrono?'checked':''}><span>Chrono de 45 s sur les QCM</span></label><label class="coche"><input type="checkbox" id="o-libre" ${E.opt.libre?'checked':''}><span>Mode révision : tout déverrouiller</span></label><button class="lien" data-go="comptes">Mes comptes et ma sauvegarde</button><button class="lien" data-a="raz">Effacer ma progression</button>${saveOK?'':'<p class="avert">Ce navigateur refuse la sauvegarde locale : ta progression sera perdue à la fermeture. Garde une copie de secours depuis « Mes comptes ».</p>'}</section></main>`,'v-menu')}
 const vies=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}">${ic('marteau')}</i>`).join('');
 function carte(e){const d=E.done[e.id],o=ouvert(e),st=!o?'clos':d&&d.e?'fait':'cours';return`<button class="carte tilt ${st} ${e.boss?'boss':''} ${e.id[0]==='A'?'aff':''}" data-ep="${e.id}" ${o?'':'disabled'}><span class="c-h"><small>${e.boss?'Boss final':e.id[0]==='A'?'Affaire '+e.id[1]:'Niveau '+e.n}</small>${!o?ic('cadenas'):d?`<b>${d.note}/20</b>`:'<b class="neuf">À juger</b>'}</span><strong>${T(e.titre)}</strong><span class="c-f">${T(e.fmt)}<br>${T(e.diff)}</span><span class="c-b">${etoiles(d?.e||0)}<span>${!o?'Verrouillé':d&&d.e?'Validé':'En cours'}</span></span></button>`}
 const suiteJours=()=>{const n=numJour();return E.dernierJour&&n-numJour(E.dernierJour)<=1?E.joursSuite:0};
@@ -9396,7 +9793,7 @@ const totErr=()=>Object.values(E.traps).reduce((s,t)=>s+t.n,0);
 function vAlertes(){const mx=Math.max(1,...Object.values(E.traps).map(t=>t.n));rendre(entete('alertes')+`<main class="page"><h1>Mes Alertes de Partiel</h1><p class="chapo">${totErr()?'Les pièges dans lesquels tu tombes, comptés à chaque audience.':'Aucune faute classique pour l’instant. Le compteur se remplit pendant les audiences.'}</p><ol class="alertes">${Object.keys(TRAPS).sort((a,b)=>(E.traps[b]?.n||0)-(E.traps[a]?.n||0)).map(k=>{const t=E.traps[k]||{n:0,ok:0};return`<li class="${t.n?'':'zero'}"><b>${t.n}</b><div><strong>${T(TRAPS[k][0])}</strong><p>${T(TRAPS[k][1])}</p><div class="jauge"><i style="width:${t.n/mx*100}%"></i></div><p class="conseil">${T(TRAPS[k][2])}</p>${t.ok?`<small>${t.ok} bonne${t.ok>1?'s':''} réponse${t.ok>1?'s':''} sur ce piège</small>`:''}</div></li>`}).join('')}</ol><div class="cta"><button class="btn or gros" data-a="clin">${ic('alerte')}<span>Clinique des erreurs : 5 questions ciblées</span></button></div></main>`,'v-alertes')}
 /* Bilan */
 function stats(){const m={P:[0,0],B:[0,0],L:[0,0]};const f=[];for(const k in E.th){const t=E.th[k];if(m[t.c]){m[t.c][0]+=t.ok;m[t.c][1]+=t.ok+t.ko}if(t.ko)f.push([k,t.ko,t.ok,t.c])}f.sort((a,b)=>b[1]/(b[1]+b[2])-a[1]/(a[1]+a[2])||b[1]-a[1]);const d=EPIS.map(e=>E.done[e.id]).filter(Boolean);return{m,f,note:d.length?(d.reduce((s,x)=>s+x.note,0)/d.length).toFixed(1).replace('.',','):null}}
-function texteBilan(){const s=stats(),l=[];l.push('LE PARQUET : VERDICT DE DROIT','Bilan de révision du '+new Date().toLocaleDateString('fr-FR'),'','Compte : '+CPT.p.nom,'Grade : '+monGrade()+' ('+E.xp+' XP)','Progression : '+pct()+' %','Note globale simulée : '+(s.note?s.note+'/20':'aucun dossier terminé'),'','TAUX DE RÉUSSITE PAR MATIÈRE');for(const k in MAT)l.push('- '+MAT[k]+' : '+(s.m[k][1]?Math.round(s.m[k][0]/s.m[k][1]*100)+' % ('+s.m[k][0]+'/'+s.m[k][1]+')':'pas encore testée'));l.push('','POINTS FAIBLES À RETRAVAILLER');if(s.f.length)s.f.slice(0,8).forEach(f=>l.push('- '+f[0]+' : '+f[1]+' erreur'+(f[1]>1?'s':'')+' sur '+(f[1]+f[2])));else l.push('- Aucun pour le moment');l.push('','FAUTES CLASSIQUES');const tr=Object.keys(E.traps).filter(k=>E.traps[k].n).sort((a,b)=>E.traps[b].n-E.traps[a].n);if(tr.length)tr.forEach(k=>l.push('- '+TRAPS[k][0]+' ('+E.traps[k].n+') : '+TRAPS[k][2]));else l.push('- Aucune');l.push('','DOSSIERS');EPIS.forEach(e=>{const d=E.done[e.id];if(d)l.push('- '+e.titre+' : '+d.note+'/20, '+d.e+' étoile'+(d.e>1?'s':''))});const js=Object.keys(E.jour).sort().reverse().slice(0,14);if(js.length){l.push('','AFFAIRES DU JOUR');js.forEach(k=>l.push('- '+k.split('-').reverse().join('/')+' : '+(E.jour[k].ok?'gagnée':'perdue')+', '+E.jour[k].note+'/20'))}l.push('','Références à contrôler sur Légifrance avant l’examen.');return l.join('\n')}
+function texteBilan(){const s=stats(),l=[];l.push('LE PARQUET : VERDICT DE DROIT','Bilan de révision du '+new Date().toLocaleDateString('fr-FR'),'','Compte : '+CPT.p.nom,'Grade : '+monGrade()+' ('+E.xp+' XP)','Progression : '+pct()+' %','Note globale simulée : '+(s.note?s.note+'/20':'aucun dossier terminé'),'','TAUX DE RÉUSSITE PAR MATIÈRE');for(const k in MAT)l.push('- '+MAT[k]+' : '+(s.m[k][1]?Math.round(s.m[k][0]/s.m[k][1]*100)+' % ('+s.m[k][0]+'/'+s.m[k][1]+')':'pas encore testée'));l.push('','POINTS FAIBLES À RETRAVAILLER');if(s.f.length)s.f.slice(0,8).forEach(f=>l.push('- '+f[0]+' : '+f[1]+' erreur'+(f[1]>1?'s':'')+' sur '+(f[1]+f[2])));else l.push('- Aucun pour le moment');l.push('','FAUTES CLASSIQUES');const tr=Object.keys(E.traps).filter(k=>E.traps[k].n).sort((a,b)=>E.traps[b].n-E.traps[a].n);if(tr.length)tr.forEach(k=>l.push('- '+TRAPS[k][0]+' ('+E.traps[k].n+') : '+TRAPS[k][2]));else l.push('- Aucune');l.push('','DOSSIERS');EPIS.forEach(e=>{const d=E.done[e.id];if(d)l.push('- '+e.titre+' : '+d.note+'/20, '+d.e+' étoile'+(d.e>1?'s':''))});const pf=PARTIELS.filter(p=>E.part[p.id]?.note!=null);if(pf.length){l.push('','PARTIELS BLANCS');pf.forEach(p=>l.push('- '+TYPES[p.ty][0]+', '+p.titre+' : '+String(E.part[p.id].note).replace('.',',')+'/20'))}const js=Object.keys(E.jour).sort().reverse().slice(0,14);if(js.length){l.push('','AFFAIRES DU JOUR');js.forEach(k=>l.push('- '+k.split('-').reverse().join('/')+' : '+(E.jour[k].ok?'gagnée':'perdue')+', '+E.jour[k].note+'/20'))}l.push('','Références à contrôler sur Légifrance avant l’examen.');return l.join('\n')}
 function vBilan(){const s=stats();rendre(entete('bilan')+`<main class="page"><h1>Bilan de révision</h1><div class="bil"><section class="bil-g"><div class="note20"><b>${s.note??'–'}</b><span>/20<br>note globale simulée</span></div>${Object.keys(MAT).map(k=>{const p=s.m[k][1]?Math.round(s.m[k][0]/s.m[k][1]*100):0;return`<div class="ligne m${k}"><span>${MAT[k]}</span><b>${s.m[k][1]?p+'\u00a0%':'–'}</b><div class="jauge"><i style="width:${p}%"></i></div></div>`}).join('')}<h2>Badges</h2>${E.badges.length?`<ul class="badges">${E.badges.map(b=>`<li>${ic('lune')}<span>${T(b)}</span></li>`).join('')}</ul>`:'<p class="vide">Gagne une Affaire du jour pour décrocher ton premier badge.</p>'}</section><section><textarea id="txtbil" readonly rows="20" aria-label="Bilan en texte">${esc(texteBilan())}</textarea><div class="cta"><button class="btn or" data-a="copie">${ic('copie')}<span>Copier le bilan</span></button><button class="btn" data-a="txt">${ic('bilan')}<span>Télécharger en .txt</span></button></div></section></div></main>`,'v-bilan')}
 /* Rapport du Garde des Sceaux */
 function vRapport(){const r=AFFAIRES.map(a=>[a,E.done[a.id]?.rep]).filter(x=>x[1]),t=k=>r.reduce((s,x)=>s+(x[1][k]||0),0),s=stats();rendre(entete()+`<main class="page"><article class="parchemin rapport"><header><small>Ministère de la Justice</small><h1>Rapport du Garde des Sceaux</h1><p>${r.length} affaire${r.length>1?'s':''} jugée${r.length>1?'s':''} sur 5</p></header>
@@ -9499,8 +9896,8 @@ fcp(){fcI--;Son.j('page');vCartes()},fcs(){fcI++;Son.j('page');vCartes()},fcm(){
 rejouer(){modale(`<h2>Rejouer les cinq affaires ?</h2><p>Les verdicts du rapport seront effacés. Ton XP, tes notes et tes étoiles restent acquis.</p><div class="cta"><button class="btn or" data-a="rejok">Rejouer</button><button class="btn" data-a="fermer">Annuler</button></div>`)},rejok(){AFFAIRES.forEach(a=>{if(E.done[a.id])delete E.done[a.id].rep});sauve();fermeModale();joue('A1')},
 raz(){modale(`<h2>Effacer toute la progression ?</h2><p>XP, étoiles, alertes, badges et historique seront supprimés définitivement.</p><div class="cta"><button class="btn rouge" data-a="razok">Tout effacer</button><button class="btn" data-a="fermer">Annuler</button></div>`)},razok(){const o=E.opt;E=VIDE();E.opt={...o,libre:false};CPT.rz++;sauve();fermeModale();aller('menu')},
 async copie(){const t=$('#txtbil');const ok=await copieTxt(t.value,t);$('[data-a=copie] span').textContent=ok?'Copié':'Copie refusée, sélectionne le texte'},
-async txt(){const ok=await telecharge('bilan-le-parquet-'+jourLocal()+'.txt','\ufeff'+texteBilan().replace(/\n/g,'\r\n'));if(!ok)$('[data-a=txt] span').textContent='Refusé ici : copie le bilan'},...ACTC};
-document.addEventListener('click',e=>{const b=e.target.closest('button,a,.pass');if(e.target.id==='modale'){fermeModale();return}if(!b||b.disabled)return;Son.init();const d=b.dataset;if(d.a&&ACTN[d.a]){Son.j('clic');ACTN[d.a]()}else if((d.jouer||d.modif||d.suppr)&&clicCompte(d));else if(d.k&&BR)choixPerso(b);else if(d.emo&&BR){BR.emo=d.emo;majPerso();Son.j(d.emo==='objection'?'objection':'clic')}else if(d.go){Son.j('page');aller(d.go)}else if(d.ep){Son.j('clic');joue(d.ep)}else if(d.piece){ouvrePiece(RUN.ep.pieces.find(p=>p.id===d.piece))}else if(b.classList.contains('pass'))clicPassage(b);else if(d.mat){fMat=d.mat;$$('[data-mat]').forEach(x=>{const o=x.dataset.mat===fMat;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});tabCode();Son.j('clic')}else if(d.fc){fcM=d.fc;fcI=0;Son.j('clic');vCartes()}else if(b.id==='flashc'){b.classList.toggle('ret');Son.j('page')}});
+async txt(){const ok=await telecharge('bilan-le-parquet-'+jourLocal()+'.txt','\ufeff'+texteBilan().replace(/\n/g,'\r\n'));if(!ok)$('[data-a=txt] span').textContent='Refusé ici : copie le bilan'},...ACTC,...ACTP};
+document.addEventListener('click',e=>{const b=e.target.closest('button,a,.pass');if(e.target.id==='modale'){fermeModale();return}if(!b||b.disabled)return;Son.init();const d=b.dataset;if(d.a&&ACTN[d.a]){Son.j('clic');ACTN[d.a]()}else if((d.jouer||d.modif||d.suppr)&&clicCompte(d));else if(d.part){ouvreCopie(d.part)}else if(d.k&&BR)choixPerso(b);else if(d.emo&&BR){BR.emo=d.emo;majPerso();Son.j(d.emo==='objection'?'objection':'clic')}else if(d.go){Son.j('page');aller(d.go)}else if(d.ep){Son.j('clic');joue(d.ep)}else if(d.piece){ouvrePiece(RUN.ep.pieces.find(p=>p.id===d.piece))}else if(b.classList.contains('pass'))clicPassage(b);else if(d.mat){fMat=d.mat;$$('[data-mat]').forEach(x=>{const o=x.dataset.mat===fMat;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});tabCode();Son.j('clic')}else if(d.fc){fcM=d.fc;fcI=0;Son.j('clic');vCartes()}else if(b.id==='flashc'){b.classList.toggle('ret');Son.j('page')}});
 document.addEventListener('input',e=>{if(e.target.id==='f-txt'){fTxt=e.target.value;tabCode()}});
 document.addEventListener('change',e=>{if(e.target.id==='o-chrono'){E.opt.chrono=e.target.checked;sauve()}if(e.target.id==='o-libre'){E.opt.libre=e.target.checked;sauve();const y=ui.scrollTop;vMenu();ui.scrollTop=y}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pass')){e.preventDefault();e.target.click();return}if(e.key==='Escape'){if($('#modale').className)fermeModale();else if($('#tiroir').className)$('#tiroir').className='';else if(RUN)ACTN.quit();return}if($('#modale').className||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(RUN){const k='1234'.indexOf(e.key),l='abcd'.indexOf(e.key.toLowerCase()),i=k>=0?k:l;const c=$$('.ch');if(i>=0&&c[i]&&!c[i].disabled){c[i].click();return}if((e.key==='Enter'||e.key===' ')&&RUN.avance&&!e.target.closest('#hud,.tir')){e.preventDefault();RUN.avance()}}else if(VUE==='cartes'){if(e.key==='ArrowRight')ACTN.fcs();if(e.key==='ArrowLeft')ACTN.fcp()}});
