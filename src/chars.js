@@ -1,78 +1,99 @@
-/* ═══ PERSONNAGES SVG ═══ bustes paramétrés : tenue, coiffure, émotion */
+/* ═══ PERSONNAGES EN 3D ═══
+   Visages, cheveux et tenues sont calculés à l'avance en 3D (modèles MakeHuman, licence CC0),
+   puis assemblés ici couche par couche et teintés à la demande. */
 const LOOK={
-jug:{nom:'Présidente Delmas',peau:'#e9b999',ch:'#a9b0bd',coif:'chignon',t:'juge',lun:1,age:1,f:1},
-pro:{nom:'Vous, procureur',peau:'#d9a17a',ch:'#1d1a24',coif:'meche',t:'robe',epi:'#B91C1C'},
-def:{nom:'Maître Corvin',peau:'#f0c8a8',ch:'#c9b26a',coif:'plaque',t:'robe',epi:'#e8e4da',bouc:1},
-gre:{nom:'Le greffier',peau:'#b9825a',ch:'#2a2018',coif:'court',t:'costume',c1:'#33415f',c2:'#D4AF37',lun:1},
-sorel:{peau:'#e2ad86',ch:'#2d1d14',coif:'ras',t:'cuir',barbe:1,cic:1},nina:{peau:'#c98f66',ch:'#5b1f2b',coif:'long',t:'pull',c1:'#3d6b5c',f:1},maelle:{peau:'#f2cdb0',ch:'#7a4a22',coif:'carre',t:'pull',c1:'#1d2333',f:1},
-expert:{peau:'#a8703f',ch:'#e2e2e6',coif:'court',t:'blouse',lun:1,age:1},
-delcourt:{peau:'#e8b895',ch:'#3b2a20',coif:'plaque',t:'chef',mous:1},vasseur:{peau:'#f0cbb0',ch:'#d8d2cc',coif:'carre',t:'costume',c1:'#5a2036',c2:'#e9d7a8',age:1,f:1},bruno:{peau:'#d6a07a',ch:'#a4552a',coif:'boucle',t:'serveur'},keller:{peau:'#ecc3a2',ch:'#16151c',coif:'carre',t:'costume',c1:'#3a3f52',c2:'#f1e6cc',f:1,lun:1},
-roche:{peau:'#e0aa82',ch:'#5c4632',coif:'plaque',t:'costume',c1:'#7a6233',c2:'#0B1120'},julien:{peau:'#8a5a38',ch:'#17120f',coif:'boucle',t:'pull',c1:'#8a3d2a',lun:1},gaston:{peau:'#d99c78',ch:'#d5d5d0',coif:'ras',t:'pull',c1:'#4b5a33',mous:1,age:1},voisine:{peau:'#f0c7a6',ch:'#b8432f',coif:'chignon',t:'pull',c1:'#6a4a8a',f:1,age:1},
-maxence:{peau:'#e6b48e',ch:'#2f7fae',coif:'pics',t:'cuir'},milan:{peau:'#caa07a',ch:'#241c18',coif:'court',t:'pull',c1:'#52607a',barbe:1},prefet:{peau:'#e8b99b',ch:'#8b8d95',coif:'plaque',t:'prefet',age:1},
-harcourt:{peau:'#f3d3bc',ch:'#e9e3d2',coif:'carre',t:'costume',c1:'#0e0f14',c2:'#B91C1C',f:1,collier:1},lina:{peau:'#9c6840',ch:'#1b1310',coif:'long',t:'pull',c1:'#b98a2c',f:1},paul:{peau:'#dba481',ch:'#6d5138',coif:'boucle',t:'pull',c1:'#7a2e2e',barbe:1},
-jardinier:{peau:'#c58a60',ch:'#777',coif:'court',t:'pull',c1:'#4f6b3a',mous:1,age:1},heritier:{peau:'#f0cdb0',ch:'#d7a94b',coif:'meche',t:'costume',c1:'#23304f',c2:'#B91C1C'},temoin:{peau:'#b77d52',ch:'#2b1d15',coif:'court',t:'pull',c1:'#5a4a3a'},anon:{peau:'#d9a883',ch:'#4a3627',coif:'court',t:'costume',c1:'#39465f',c2:'#c9b98a'}
+jug:{nom:'Présidente Delmas',v:'fv',peau:'#e9b999',ch:'#a9b0bd',coif:'chignon',t:'juge',lun:2,f:1,bo:3},
+pro:{nom:'Vous, procureur',v:'hj',peau:'#d9a17a',ch:'#1d1a24',coif:'meche',t:'robe',epi:'#B91C1C'},
+def:{nom:'Maître Corvin',v:'hm',peau:'#f0c8a8',ch:'#b99b5e',coif:'plaque',t:'robe',epi:'#23262f',bouc:1},
+gre:{nom:'Le greffier',v:'hm',peau:'#b9825a',ch:'#2a2018',coif:'court',t:'costume',c1:'#33415f',c2:'#b08d24',lun:1},
+sorel:{v:'hj',peau:'#e2ad86',ch:'#2d1d14',coif:'ras',t:'cuir',barbe:1,cic:1},nina:{v:'fj',peau:'#c98f66',ch:'#5b1f2b',coif:'ondule',t:'pull',c1:'#3d6b5c',f:1,bo:1},maelle:{v:'fj',peau:'#f2cdb0',ch:'#7a4a22',coif:'carre',t:'pull',c1:'#2a3350',f:1},
+expert:{v:'hv',peau:'#8f5c36',ch:'#d2d2d6',coif:'court',t:'blouse',lun:1},
+delcourt:{v:'hm',peau:'#e8b895',ch:'#3b2a20',coif:'plaque',t:'chef',mous:1},vasseur:{v:'fv',peau:'#f0cbb0',ch:'#d8d2cc',coif:'carre',t:'tailleur',c1:'#5a2036',c2:'#e9d7a8',f:1,bo:3},bruno:{v:'hj',peau:'#d6a07a',ch:'#a4552a',coif:'boucle',t:'serveur'},keller:{v:'fm',peau:'#ecc3a2',ch:'#16151c',coif:'chignon',t:'tailleur',c1:'#3a3f52',c2:'#f1e6cc',f:1,lun:1},
+roche:{v:'hm',peau:'#e0aa82',ch:'#5c4632',coif:'plaque',t:'costume',c1:'#7a6233',c2:'#161d33'},julien:{v:'hj',peau:'#7d4f30',ch:'#17120f',coif:'afro',t:'pull',c1:'#8a3d2a',lun:1},gaston:{v:'hv',peau:'#d99c78',ch:'#d5d5d0',coif:'ras',t:'pull',c1:'#4b5a33',mous:1},voisine:{v:'fm',peau:'#f0c7a6',ch:'#b8432f',coif:'chignon',t:'pull',c1:'#6a4a8a',f:1,bo:1},
+maxence:{v:'hj',peau:'#e6b48e',ch:'#2f7fae',coif:'pics',t:'cuir'},milan:{v:'hj',peau:'#caa07a',ch:'#241c18',coif:'court',t:'pull',c1:'#52607a',barbe:1},prefet:{v:'hv',peau:'#e8b99b',ch:'#8b8d95',coif:'plaque',t:'prefet'},
+harcourt:{v:'fm',peau:'#f3d3bc',ch:'#e9dcc0',coif:'carre',t:'tailleur',c1:'#0e0f14',c2:'#B91C1C',f:1,bij:1},lina:{v:'fj',peau:'#8f5c38',ch:'#1b1310',coif:'long',t:'pull',c1:'#b98a2c',f:1},paul:{v:'hj',peau:'#dba481',ch:'#6d5138',coif:'boucle',t:'pull',c1:'#7a2e2e',barbe:1},
+jardinier:{v:'hv',peau:'#c58a60',ch:'#777777',coif:'court',t:'chemise',c1:'#4f6b3a',c2:'#d8d2c2',mous:1},heritier:{v:'hj',peau:'#f0cdb0',ch:'#d7a94b',coif:'meche',t:'costume',c1:'#23304f',c2:'#B91C1C'},temoin:{v:'hm',peau:'#a8703f',ch:'#2b1d15',coif:'court',t:'chemise',c1:'#5b6f8c',c2:'#20242f'},anon:{v:'hm',peau:'#d9a883',ch:'#4a3627',coif:'court',t:'costume',c1:'#39465f',c2:'#c9b98a'}
 };
-let _u=0;
 const teinte=(h,k)=>{const n=parseInt(h.slice(1).padEnd(6,h.slice(1)),16),f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return'#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
-const EMO={ /* sourcils [angle, dy], paupière 0-1, iris dy, bouche, couleur */
-calme:{b:[0,0],o:.86,m:'M178 268 Q200 274 222 268'},
-confiant:{b:[-7,-3],o:.68,m:'M176 264 Q202 282 228 258',rot:-2},
-'choqué':{b:[12,-15],o:1.22,m:'O',iris:.68,rot:2},
-sueur:{b:[14,-7],o:1,m:'M178 274 Q189 264 200 272 T222 270',iris:.8},
-'colère':{b:[-20,7],o:.78,m:'G',rot:0},
-triste:{b:[16,-3],o:.62,m:'M180 276 Q200 263 220 276'},
-peur:{b:[16,-13],o:1.15,m:'M180 272 Q200 262 220 272 Q200 286 180 272Z',iris:.65}};
-function coiffure(L,av){const c=L.ch,d=teinte(c.length<7?'#777777':c,-.38),h=teinte(c.length<7?'#777777':c,.28);
-const A={
-court:['','M130 178 Q124 96 200 88 Q276 96 270 178 Q264 142 246 132 Q200 146 154 132 Q136 144 130 178Z','M160 112 Q196 96 236 108'],
-ras:['','M133 168 Q130 100 200 95 Q270 100 267 168 Q262 134 240 124 Q200 114 160 124 Q138 134 133 168Z',''],
-plaque:['','M130 176 Q120 90 204 84 Q284 90 270 178 Q268 140 246 122 Q196 108 152 128 Q134 144 130 176Z','M150 116 Q200 90 252 112 M158 124 Q204 100 254 122'],
-meche:['','M128 184 Q114 88 206 80 Q290 88 272 184 Q268 146 252 130 Q236 156 196 160 Q214 146 214 134 Q172 162 146 160 Q134 166 128 184Z','M156 110 Q206 86 256 116'],
-boucle:['','M126 178 Q112 160 124 142 Q112 118 138 108 Q146 80 176 88 Q200 70 224 86 Q256 78 262 108 Q288 118 276 142 Q290 160 273 178 Q268 150 250 142 Q236 150 226 138 Q210 152 196 138 Q180 152 168 140 Q142 146 126 178Z','M150 112 Q160 100 174 106 M196 96 Q210 88 226 100'],
-pics:['','M126 180 L112 138 L134 142 L122 98 L154 114 L160 66 L190 98 L212 58 L228 98 L264 74 L258 116 L290 112 L268 144 L276 180 Q266 150 246 138 L226 152 L210 134 L190 154 L170 136 L150 152 Q132 158 126 180Z','M168 96 L180 112 M224 88 L226 110'],
-carre:['M118 180 Q104 82 200 76 Q296 82 282 180 L286 268 Q262 284 248 262 L152 262 Q138 284 114 268Z','M126 206 Q116 92 200 84 Q284 92 274 206 Q270 150 250 126 Q212 140 176 118 Q138 140 126 206Z','M146 110 Q196 82 250 108'],
-long:['M116 180 Q98 76 200 72 Q302 76 284 180 L300 372 Q254 398 246 300 L154 300 Q146 398 100 372Z','M126 212 Q114 92 200 82 Q286 92 274 212 Q270 156 226 116 Q174 152 146 152 Q130 170 126 212Z','M148 112 Q196 84 252 112'],
-lisse:['M118 180 Q98 74 200 70 Q302 74 282 180 L288 390 L112 390Z','M200 83 Q132 82 118 156 Q108 230 108 398 Q128 408 150 398 Q151 330 146 262 Q134 206 142 172 Q158 124 200 104Z M200 83 Q268 82 282 156 Q292 230 292 398 Q272 408 250 398 Q249 330 254 262 Q266 206 258 172 Q242 124 200 104Z','M128 190 Q119 280 120 384 M134 236 Q138 310 135 384 M272 190 Q281 280 280 384 M150 116 Q170 100 192 96 M250 116 Q230 100 208 96'],
-ondule:['M118 180 Q98 74 200 70 Q302 74 282 180 Q312 240 292 300 Q310 360 290 410 L110 410 Q90 360 108 300 Q88 240 118 180Z','M200 83 Q132 80 118 152 Q92 196 108 238 Q86 280 104 326 Q84 372 104 428 Q128 450 150 426 Q164 384 146 342 Q160 300 144 264 Q132 212 142 174 Q156 124 200 104Z M200 83 Q268 80 282 152 Q308 196 292 238 Q314 280 296 326 Q316 372 296 428 Q272 450 250 426 Q236 384 254 342 Q240 300 256 264 Q268 212 258 174 Q244 124 200 104Z','M122 200 Q112 240 126 282 Q110 330 124 380 M278 200 Q288 240 274 282 Q290 330 276 380 M152 114 Q172 98 192 96'],
-queue:['M252 92 Q318 70 330 150 Q338 240 318 330 Q314 380 330 420 Q286 420 278 340 Q276 240 262 150Z M126 190 Q112 84 200 78 Q288 84 274 190Z','M128 190 Q116 92 200 84 Q284 92 272 190 Q268 144 240 122 Q200 104 160 122 Q132 144 128 190Z M252 82 q22 4 24 30 q-16 4 -30 -10Z','M148 118 Q196 84 246 110 M160 128 Q200 102 240 118'],
-tresses:['M122 184 Q106 78 200 74 Q294 78 278 184Z',(()=>{const n=x=>[0,1,2,3,4,5,6].map(i=>`M${x-17+i} ${222+i*32} q${17-i} -20 ${34-2*i} 0 q2 26 -${17-i} 36 q-${17-i} -10 -${17-i} -36Z`).join(' ');return'M200 84 Q126 84 116 168 Q110 210 116 236 L140 236 Q134 190 144 164 Q160 122 200 104Z M200 84 Q274 84 284 168 Q290 210 284 236 L260 236 Q266 190 256 164 Q240 122 200 104Z '+n(124)+' '+n(276)})(),'M150 116 Q170 100 192 96 M250 116 Q230 100 208 96'],
-afro:['M200 20 Q262 16 296 56 Q342 88 334 146 Q344 206 298 238 Q276 262 250 250 L150 250 Q124 262 102 238 Q56 206 66 146 Q58 88 104 56 Q138 16 200 20Z','M126 192 Q104 150 116 112 Q136 66 200 62 Q264 66 284 112 Q296 150 274 192 Q270 158 252 138 Q236 122 218 126 Q200 116 182 126 Q164 122 148 138 Q130 158 126 192Z','M130 84 q12 -14 26 -14 M176 58 q14 -8 28 -4 M236 70 q14 4 22 16 M106 130 q0 -14 8 -22 M290 124 q-2 -14 -10 -20'],
-chauve:['','M132 160 Q130 97 200 94 Q270 97 268 160 Q262 118 200 112 Q138 118 132 160Z','M160 112 Q190 98 220 102'],
-chignon:['M168 66 Q172 34 204 34 Q238 36 236 70 Q230 92 202 92 Q174 92 168 66Z M122 184 Q112 86 200 80 Q288 86 278 184 L272 214 L128 214Z','M128 188 Q118 94 200 86 Q282 94 272 188 Q266 142 234 124 Q200 112 166 124 Q134 142 128 188Z','M150 114 Q200 86 250 114']};
-if(L.coif==='voile'){const v=L.vo,o=teinte(v,-.35);return av?`<path fill-rule="evenodd" d="M200 64 Q100 66 100 190 Q100 286 112 344 Q146 404 206 408 Q262 400 290 342 Q300 286 300 190 Q300 66 200 64Z M200 110 Q144 112 140 184 Q142 268 200 306 Q258 268 260 184 Q256 112 200 110Z" fill="${v}" stroke="#0a0d18" stroke-width="3.5" stroke-linejoin="round"/><path d="M118 250 Q140 320 214 346 M116 300 Q150 368 230 372 M284 262 Q268 318 214 346 M126 130 Q150 92 200 88 M278 150 Q268 112 236 96" fill="none" stroke="${o}" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M146 160 Q152 116 200 114 Q248 116 254 160 Q240 128 200 126 Q160 128 146 160Z" fill="${o}"/>`:`<path d="M120 180 Q104 72 200 70 Q296 72 280 180 L306 380 L94 380Z" fill="${o}" stroke="#0a0d18" stroke-width="3"/>`}
-const s=A[L.coif]||A.court;if(L.coif==='chauve')return av?`<path d="${s[2]}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".3"/>`:'';return av?`<path d="${s[1]}" fill="${c}" stroke="#0a0d18" stroke-width="3" stroke-linejoin="round"/>${s[2]?`<path d="${s[2]}" fill="none" stroke="${h}" stroke-width="5" stroke-linecap="round" opacity=".55"/>`:''}`:(s[0]?`<path d="${s[0]}" fill="${d}" stroke="#0a0d18" stroke-width="3"/>`:'')}
-function tenue(L,id){const K='stroke="#0a0d18" stroke-width="3.5" stroke-linejoin="round"',T='M34 520 Q38 392 104 360 Q160 340 174 322 L226 322 Q240 340 296 360 Q362 392 366 520Z';
-const plis=(c)=>`<g fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M92 400 Q80 460 84 520M308 400 Q320 460 316 520M132 384 Q124 450 130 520M268 384 Q276 450 270 520"/></g>`;
-const rabat=`<path d="M180 330 L200 338 L220 330 L230 432 Q200 446 170 432Z" fill="#f7f4ec" ${K}/><path d="M188 344 L184 432M200 342 L200 438M212 344 L216 432" stroke="#c9c6bb" stroke-width="3" fill="none"/>`;
-const col=(c1,c2)=>`<path d="${T}" fill="${c1}" ${K}/><path d="M160 338 L200 430 L240 338 L226 322 L174 322Z" fill="#f3f0e8" ${K}/>`;
-switch(L.t){
-case'juge':return`<path d="${T}" fill="url(#r${id})" ${K}/>${plis('#5a0a12')}<path d="M104 360 Q160 340 172 324 L200 352 L228 324 Q240 340 296 360 L286 520 L238 520 L214 372 L186 372 L162 520 L114 520Z" fill="#f4efe4" ${K}/><g fill="#1b1b22">${[[128,392],[142,440],[128,486],[272,392],[258,440],[272,486],[150,372],[250,372]].map(p=>`<path d="M${p[0]} ${p[1]-7}l5 12h-10z"/>`).join('')}</g>${rabat}`;
-case'robe':return`<path d="${T}" fill="url(#n${id})" ${K}/>${plis('#39425e')}<path d="M174 322 Q150 356 158 520M226 322 Q250 356 242 520" fill="none" stroke="#05070f" stroke-width="4"/>${rabat}<path d="M112 356 Q136 346 146 360 L132 470 L98 470Z" fill="${L.epi}" ${K}/><path d="M97 462h36v14h-36z" fill="#f4efe4" ${K}/>`;
-case'costume':return col(L.c1)+`<path d="M174 322 L200 432 L140 372 L150 344Z M226 322 L200 432 L260 372 L250 344Z" fill="${teinte(L.c1,.14)}" ${K}/>${L.f?`<path d="M178 326 Q200 372 222 326 L200 420Z" fill="${L.c2}" ${K}/>`:`<path d="M190 340h20l6 16-10 78h-12l-10-78z" fill="${L.c2}" ${K}/>`}${plis(teinte(L.c1,-.4))}${L.collier?'<g fill="#f7f4ec" stroke="#b9b29c">'+[0,1,2,3,4,5,6].map(i=>`<circle cx="${170+i*10}" cy="${338+Math.sin(i/6*Math.PI)*16}" r="5"/>`).join('')+'</g>':''}`;
-case'cuir':return`<path d="${T}" fill="#20242f" ${K}/><path d="M168 330 L200 420 L232 330 L226 322 L174 322Z" fill="#8c929e" ${K}/><path d="M170 326 L128 368 L176 428 L200 420Z M230 326 L272 368 L224 428 L200 420Z" fill="#343a49" ${K}/><path d="M200 420V520" stroke="#b7bcc8" stroke-width="5" stroke-dasharray="6 4"/>${plis('#454d60')}`;
-case'pull':return`<path d="${T}" fill="${L.c1}" ${K}/><path d="M166 330 Q200 372 234 330 L240 346 Q200 392 160 346Z" fill="${teinte(L.c1,.22)}" ${K}/>${plis(teinte(L.c1,-.35))}`;
-case'blouse':return`<path d="${T}" fill="#e9eef5" ${K}/><path d="M166 330 L200 428 L234 330Z" fill="#5a83b0" ${K}/><path d="M168 328 L136 372 L200 440 L264 372 L232 328 L200 428Z" fill="#fbfdff" ${K}/>${plis('#b8c3d4')}<path d="M286 430h40v8h-40z" fill="#B91C1C"/>`;
-case'chef':return`<path d="${T}" fill="#f4f2ec" ${K}/><path d="M164 332 Q200 356 236 332 L240 350 Q200 374 160 350Z" fill="#B91C1C" ${K}/>${plis('#cfcabd')}<g fill="#20242f">${[392,432,472].map(y=>`<circle cx="172" cy="${y}" r="7"/><circle cx="228" cy="${y}" r="7"/>`).join('')}</g>`;
-case'serveur':return col('#f3f0e8')+`<path d="M104 362 L160 340 L196 520 L64 520Z M296 362 L240 340 L204 520 L336 520Z" fill="#1c2130" ${K}/><path d="M172 340 L200 352 L228 340 L228 368 L200 356 L172 368Z" fill="#B91C1C" ${K}/>`;
-case'prefet':return`<path d="${T}" fill="#152347" ${K}/>${plis('#2b3d6d')}<path d="M168 328 L200 352 L232 328 L238 350 L200 376 L162 350Z" fill="#101a36" stroke="#D4AF37" stroke-width="4"/><path d="M200 376V520" stroke="#D4AF37" stroke-width="4"/><g fill="#D4AF37">${[404,444,484].map(y=>`<circle cx="186" cy="${y}" r="6"/><circle cx="214" cy="${y}" r="6"/>`).join('')}<path d="M50 392 q40-30 72-30 l4 16 q-40 4-70 34z M350 392 q-40-30-72-30 l-4 16 q40 4 70 34z"/></g>`;
-}return''}
-function perso(cle,emo='calme',o={}){const L=LOOK[cle]||LOOK.anon,E=EMO[emo]||EMO.calme,id='p'+(++_u),p=L.peau,om=teinte(p,-.24),cl=teinte(p,.2),K='stroke="#0a0d18" stroke-width="3.5" stroke-linejoin="round"';
-const br=teinte(L.ch.length<7?'#777777':L.ch,-.3),ip=.5+E.o*.5;
-const oeil=(x,s)=>{const h=15*E.o,r=10*(E.iris||1);return`<g class="oeil" style="transform-origin:${x}px 192px"><clipPath id="${id}e${s}"><path d="M${x-21} 194 Q${x} ${192-h*1.5} ${x+21} 194 Q${x} ${194+h*1.05} ${x-21} 194Z"/></clipPath><path d="M${x-21} 194 Q${x} ${192-h*1.5} ${x+21} 194 Q${x} ${194+h*1.05} ${x-21} 194Z" fill="#fdfdfb"/><g clip-path="url(#${id}e${s})"><circle cx="${x}" cy="192" r="${r}" fill="${L.iris||'#3b2a1e'}"/><circle cx="${x}" cy="192" r="${r*.5}" fill="#07080c"/><circle cx="${x+3.5}" cy="187.5" r="3.2" fill="#fff"/><rect x="${x-22}" y="${176-h*.2}" width="44" height="9" fill="#0a0d18" opacity=".22"/></g><path d="M${x-22} 195 Q${x} ${190-h*1.55} ${x+22} 194" fill="none" stroke="#0a0d18" stroke-width="${L.f?5.5:4.5}" stroke-linecap="round"/>${L.f?`<path d="M${x+s*21} 193 l${s*8} -6" stroke="#0a0d18" stroke-width="4" stroke-linecap="round"/>`:''}<path d="M${x-12} ${197+h*.95} Q${x} ${201+h} ${x+12} ${197+h*.95}" fill="none" stroke="${om}" stroke-width="3" stroke-linecap="round"/></g>`};
-const sou=(x,s)=>`<path d="M${x-24} 0 Q${x} -9 ${x+24} 0" transform="translate(0 ${163+E.b[1]}) rotate(${s*E.b[0]} ${x} 0)" fill="none" stroke="${br}" stroke-width="${L.f?6:9}" stroke-linecap="round"/>`;
-const bouche=E.m==='O'?`<ellipse cx="200" cy="274" rx="15" ry="20" fill="#4a0d16" ${K}/><path d="M189 286 Q200 278 211 286 Q200 296 189 286Z" fill="#c4505a"/>`:E.m==='G'?`<path d="M172 260 Q200 252 228 260 Q232 294 200 296 Q168 294 172 260Z" fill="#4a0d16" ${K}/><path d="M176 262 Q200 256 224 262 L222 270 Q200 265 178 270Z" fill="#fff"/><path d="M184 288 Q200 278 216 288 Q200 296 184 288Z" fill="#c4505a"/>`:`<path d="${E.m}" fill="${E.m.endsWith('Z')?'#4a0d16':'none'}" stroke="${L.lev?'#c01f3a':L.f?'#7d2530':'#0a0d18'}" stroke-width="${L.lev?8:5}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const goutte=(x,y,s,d)=>`<path class="goutte" style="animation-delay:${d}s" d="M${x} ${y} q${8*s} ${13*s} 0 ${19*s} q${-8*s} ${-6*s} 0 ${-19*s}Z" fill="#a9dcff" stroke="#3f7fb0" stroke-width="2"/>`;
-const poing=o.pointe?`<g class="bras"><path d="M300 392 Q250 380 150 408 L86 420 L92 462 L160 460 Q260 470 330 520 L366 520 Q362 410 300 392Z" fill="url(#n${id})" ${K}/><path d="M92 416 L70 418 L66 462 L94 466Z" fill="#f4efe4" ${K}/><path d="M70 422 Q44 420 34 428 L-34 422 Q-44 430 -34 438 L26 446 Q34 462 66 460Z" fill="${p}" ${K}/><path d="M30 446 Q44 450 52 446M28 436 Q44 438 54 434" fill="none" stroke="${om}" stroke-width="3"/></g>`:'';
-return`<svg class="perso-svg emo-${emo==='choqué'?'choc':emo==='colère'?'colere':emo}" viewBox="-50 0 500 520" role="img" aria-label="${esc(o.nom||L.nom||'')}, ${emo}">
-<defs><linearGradient id="n${id}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#262d44"/><stop offset=".55" stop-color="#121728"/><stop offset="1" stop-color="#080b15"/></linearGradient><linearGradient id="r${id}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d0283a"/><stop offset="1" stop-color="#6d0c18"/></linearGradient><linearGradient id="f${id}" x1="0" x2="1"><stop stop-color="${cl}"/><stop offset=".55" stop-color="${p}"/><stop offset="1" stop-color="${om}"/></linearGradient></defs>
-<g class="corps">${coiffure(L,0)}<path d="M168 262 L166 340 Q200 372 234 340 L232 262Z" fill="${om}" ${K}/>${tenue(L,id)}</g>
-<g class="tete" style="transform-origin:200px 300px;--rot:${E.rot||0}deg"><path d="M130 190 q-16 -10 -15 14 q3 26 19 24Z M270 190 q16 -10 15 14 q-3 26 -19 24Z" fill="${p}" ${K}/>
-<path d="${L.f?'M130 164 Q130 96 200 94 Q270 96 270 164 Q272 238 242 280 Q220 308 200 309 Q180 308 158 280 Q128 238 130 164Z':'M129 164 Q129 96 200 94 Q271 96 271 164 Q274 236 256 274 Q230 314 200 315 Q170 314 144 274 Q126 236 129 164Z'}" fill="url(#f${id})" ${K}/>
-${emo==='choqué'||emo==='peur'?`<path d="M134 150 Q136 104 200 100 Q264 104 266 150 Q240 176 200 172 Q160 176 134 150Z" fill="#3c5a96" opacity=".22"/>`:''}${emo==='colère'?`<path d="M150 214 q18 10 34 2 M250 214 q-18 10 -34 2" stroke="#d2443a" stroke-width="12" opacity=".22" stroke-linecap="round" fill="none"/>`:''}
-${L.age?`<g fill="none" stroke="${om}" stroke-width="3" stroke-linecap="round"><path d="M166 238 Q158 254 162 268M234 238 Q242 254 238 268M176 136 Q200 131 224 136"/></g>`:''}
-${L.barbe?`<path d="M134 214 Q136 244 146 238 Q168 244 176 250 Q200 240 224 250 Q232 244 254 238 Q264 244 266 214 Q272 262 250 288 Q224 320 200 320 Q176 320 150 288 Q128 262 134 214Z" fill="${br}" opacity=".88"/>`:''}${L.bouc?`<path d="M184 288 Q200 282 216 288 Q214 318 200 322 Q186 318 184 288Z" fill="${br}"/>`:''}
-<path d="M202 196 Q214 226 206 234 Q198 240 190 235" fill="none" stroke="${om}" stroke-width="4.5" stroke-linecap="round"/>
-${L.tr?`<g fill="${teinte(p,-.4)}" opacity=".7">${[[150,224],[160,230],[168,222],[178,228],[222,228],[232,222],[240,230],[250,224],[194,222],[207,218]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.3"/>`).join('')}</g>`:''}${oeil(166,-1)}${oeil(234,1)}${sou(166,-1)}${sou(234,1)}${bouche}${L.mous?`<path d="M200 246 Q180 240 162 262 Q184 262 200 254 Q216 262 238 262 Q220 240 200 246Z" fill="${br}" ${K}/>`:''}${L.cic?`<path d="M246 214 L256 246 M242 226 l14 -4 M246 238 l12 -4" stroke="#a5503f" stroke-width="4" stroke-linecap="round"/>`:''}
-${coiffure(L,1)}${L.bo&&L.coif!=='voile'?'<g fill="#D4AF37" stroke="#6d520c" stroke-width="2"><circle cx="122" cy="226" r="6"/><circle cx="278" cy="226" r="6"/></g>':''}${L.lun?`<g fill="#bcd6ff22" stroke="${L.f?'#D4AF37':'#11141f'}" stroke-width="4.5"><rect x="140" y="172" width="50" height="42" rx="${L.f?20:9}"/><rect x="210" y="172" width="50" height="42" rx="${L.f?20:9}"/><path d="M190 190 Q200 184 210 190 M140 186 L130 182 M260 186 L270 182" fill="none"/></g><path d="M150 180 l12 0 M220 180 l12 0" stroke="#fff" stroke-width="3" opacity=".7"/>`:''}
-${emo==='sueur'||emo==='peur'?goutte(262,140,1.3,0)+goutte(140,158,1,.5)+goutte(276,196,.9,.9):''}${emo==='choqué'?goutte(270,136,1.2,.1):''}${emo==='colère'?`<path class="veine" d="M238 118 q8 6 6 14 M254 112 q-2 10 -10 12 M240 138 q8 -4 14 4 M260 130 q-8 0 -10 -8" stroke="#c0202c" stroke-width="5" fill="none" stroke-linecap="round"/>`:''}</g>${poing}</svg>`}
+const FICH={calme:'calme',confiant:'confiant','choqué':'choque',sueur:'sueur','colère':'colere',triste:'triste',peur:'peur'};
+const LUN=['','carre','ronde','papillon','soleil'],BOU=['','puce','creole','perle'],BIJ=['','perles','balance','medaille'];
+/* Une tenue : [corps, couleurs, ornements, manche] ; couleurs = principale, chemise, cravate ou t-shirt */
+const BLANC='#f1ede4',NUIT='#15161b';
+const TENUES={
+juge:()=>['robe',['#a3121d'],['hermine','rabat'],'large'],
+robe:L=>['robe',[NUIT],[L.cou||'rabat','epitoge','fourrure'],'large'],
+costume:L=>['costume',[L.c1,BLANC,L.c2],[],'etroit'],
+tailleur:L=>['blazer',[L.c1,L.c2,L.c2],[],'etroit'],
+cuir:()=>['blazer',['#23242b','#7d828d','#c9c9c9'],[],'etroit'],
+pull:L=>['pull',[L.c1],[],'etroit'],
+chemise:L=>['chemise',[L.c1,L.c2],[],'etroit'],
+blouse:()=>['blazer',['#f4f6fa','#6f97c4','#f1ede4'],[],'etroit'],
+chef:()=>['pull',['#f2efe8'],['boutons'],'etroit'],
+serveur:()=>['costume',['#1b1c22',BLANC,'#a3121d'],[],'etroit'],
+prefet:()=>['costume',['#16244a',BLANC,'#c39a2c'],['medaille'],'etroit']};
+/* ─── Couches et teintes ─── */
+const CW=700,CH=728,IMG={},CALQ=new Map();
+const charge=n=>IMG[n]||(IMG[n]=new Promise(ok=>{const s=SPRITES[n];if(!s){ok(null);return}const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='data:image/webp;base64,'+s.u}));
+const toile=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const pix=(i,w,h)=>{const c=toile(w,h),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,w,h);return x.getImageData(0,0,w,h)};
+const rvb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const poidsT=(h,poil)=>rvb(h).map(v=>{const l=Math.pow(v/255,2.2);return poil?Math.pow(Math.max(0,(l-.012)/.62),.5):Math.pow(Math.max(0,(l-.01)/.8),.45)});
+const garde=(k,f)=>{if(CALQ.has(k)){const v=CALQ.get(k);CALQ.delete(k);CALQ.set(k,v);return v}const v=f();CALQ.set(k,v);if(CALQ.size>56)CALQ.delete(CALQ.keys().next().value);return v};
+/* Chaque couche teintable contient trois vues en gris : tissu noir, tissu blanc, transparence */
+function calque(n,cols,poil){return garde(n+cols.join(),async()=>{const i=await charge(n);if(!i)return null;const s=SPRITES[n],{w,h,p}=s,d=pix(i,w*p,h).data,c=toile(w,h),x=c.getContext('2d'),o=x.createImageData(w,h),q=o.data,W=w*p,P=cols.map(t=>poidsT(t,poil));
+ const nu=P.map((t,k)=>{const r=rvb(cols[k]),m=(r[0]+r[1]+r[2])/3+6;return r.map(v=>1+.3*((v+6)/m-1))});
+ for(let y=0,j=0;y<h;y++)for(let X=0;X<w;X++,j+=4){const b=(y*W+X)*4,a=d[b+8*w];if(!a)continue;let D=d[b],L=d[b+4*w];if(poil){const z=D/255;D*=.32+1.05*z;}let r=0,g=0,u=0,f=1;for(let k=P.length-1;k>=0;k--){const z=k?Math.min(1,d[b+4*w*(2+k)]/235)*f:f;if(z<=.004)continue;f-=z;const t=P[k],e=nu[k];r+=z*(D*e[0]+(L-D)*t[0]);g+=z*(D*e[1]+(L-D)*t[1]);u+=z*(D*e[2]+(L-D)*t[2])}q[j]=r;q[j+1]=g;q[j+2]=u;q[j+3]=a}
+ x.putImageData(o,0,0);return{c,x:s.x,y:s.y}})}
+async function simple(n){const i=await charge(n),s=SPRITES[n];return i&&{c:i,x:s.x,y:s.y}}
+const lumi=c=>.3*c[0]+.59*c[1]+.11*c[2];
+/* Écart entre la peau calculée et la teinte voulue : la nuance presque entière, la clarté adoucie */
+const gainP=(T,m)=>{const z=Math.max(0,Math.min(1,(lumi(T)-165)/45));T=[T[0],T[1]*(1-.05*z),T[2]*(1-.14*z)];const a=lumi(T),b=lumi(m),q=Math.min(.99,Math.pow(a/b,.8));return T.map((v,i)=>Math.pow(v/a/(m[i]/b),.85)*q)};
+/* Visage : mélange de la peau claire et de la peau foncée, puis iris, lèvres, sourcils */
+function visage(L,e){const v=L.v,k=['V',v,e,L.peau,L.ch,L.iris,L.lev|0,L.tr|0,L.cic|0].join();return garde(k,async()=>{const n0=`tete_${v}_${e}_0`,[a,b,m]=await Promise.all([charge(n0),charge(`tete_${v}_${e}_1`),charge(`masque_${v}_${e}`)]);if(!a||!b||!m)return null;const s=SPRITES[n0],{w,h}=s,A=pix(a,w,h),B=pix(b,w,h).data,q=A.data,M=SPRITES[`masque_${v}_${e}`],mw=M.w,D=pix(m,mw*4,M.h).data;
+ const cl=SPRITES[`tete_${v}_calme_0`].m,fo=SPRITES[`tete_${v}_calme_1`].m,T=rvb(L.peau),t=Math.max(0,Math.min(1,(lumi(cl)-lumi(T))/(lumi(cl)-lumi(fo)))),mo=cl.map((c,i)=>c+(fo[i]-c)*t),G=gainP(T,mo);
+ const ir=rvb(L.iris||'#4a2f1c'),po=rvb(L.ch),br=po.map(c=>c*.55+8),dx=M.x-s.x,dy=M.y-s.y;
+ for(let y=0,j=0;y<h;y++)for(let x=0;x<w;x++,j+=4){if(!q[j+3])continue;const X=x-dx,Y=y-dy,I=X>=0&&Y>=0&&X<mw&&Y<M.h,z=I?(Y*mw*4+X)*4:0,ns=I?D[z+12*mw]/255:0,r=[q[j],q[j+1],q[j+2]];
+  for(let c=0;c<3;c++)r[c]=(r[c]+(B[j+c]-r[c])*t)*(1-ns)*G[c]+r[c]*ns*(c===2?.93:1);
+  {const u=Math.max(r[0],r[1],r[2]);if(u>196){const z=(196+(u-196)*.62)/u;r[0]*=z;r[1]*=z;r[2]*=z}}
+  if(I){const i=D[z]/255,l=D[z+4*mw]/255*(1-ns),s_=D[z+8*mw]/255;if(i>.02){const u=lumi(r)/255,g=u>.62?1:0;for(let c=0;c<3;c++)r[c]+=((g?r[c]:Math.min(255,ir[c]*(.35+u*3.2)))-r[c])*i*.9}
+   if(l>.02){const u=lumi(r)/255;if(L.lev){const R=[196,28,52];for(let c=0;c<3;c++)r[c]+=(R[c]*(.35+u*1.15)-r[c])*l*.78}else if(L.v[0]==='f'){r[1]*=1-.09*l;r[2]*=1-.05*l}}
+   if(s_>.02){const u=.75+lumi(r)/255*.5;for(let c=0;c<3;c++)r[c]+=(br[c]*u-r[c])*Math.min(1,s_*1.1)*.86}}
+  q[j]=r[0];q[j+1]=r[1];q[j+2]=r[2]}
+ const c=toile(w,h),g=c.getContext('2d');g.putImageData(A,0,0);g.translate(-s.x,-s.y);g.globalCompositeOperation='source-atop';
+ if(L.tr){const al=graineP(7),om=T.map(c=>c*.62|0);for(let i=0;i<85;i++){const u=al(),x=u<.5?262+al()*52:338+al()*56,y=292+al()*44,R=.8+al()*1.3;g.fillStyle=`rgba(${om[0]},${om[1]*.85|0},${om[2]*.7|0},${.22+al()*.33})`;g.beginPath();g.arc(x,y,R,0,7);g.fill()}for(let i=0;i<16;i++){g.beginPath();g.arc(308+al()*30,286+al()*30,.8+al(),0,7);g.fill()}}
+ if(L.cic){g.strokeStyle='rgba(150,70,60,.55)';g.lineWidth=3.4;g.lineCap='round';g.beginPath();g.moveTo(400,282);g.quadraticCurveTo(394,306,398,334);g.stroke();g.strokeStyle='rgba(255,215,200,.5)';g.lineWidth=1.2;g.stroke()}
+ if(e==='colere'||e==='choque'&&0){const R=g.createRadialGradient(330,300,20,330,300,110);R.addColorStop(0,'rgba(190,30,20,.16)');R.addColorStop(1,'rgba(190,30,20,0)');g.fillStyle=R;g.fillRect(200,150,300,300)}
+ if(e==='peur'||e==='sueur'){g.fillStyle=e==='peur'?'rgba(120,150,190,.13)':'rgba(255,255,255,.04)';g.fillRect(200,90,330,470)}
+ return{c,x:s.x,y:s.y}})}
+const graineP=n=>()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* ─── Assemblage ─── */
+const PLAN=L=>L.plan||(TENUES[L.t]||TENUES.costume)(L);
+async function assemble(L,e,sansTete){const T=PLAN(L),voile=L.coif==='voile',ch=voile?L.vo:L.ch,po=!voile,pil=L.mous?'mous':L.bouc?'bouc':L.barbe?'barbe':'',cl=L.coif==='chauve'?0:L.coif;
+ const orn=T[2].map(o=>o==='epitoge'?calque('plus_epitoge',[L.epi||'#B91C1C']):o==='rabat'||o==='jabot'?calque('plus_'+o,[BLANC]):simple('plus_'+o));
+ const[ar,vi,ba,co,av,lu,bo,bi,to,...or]=await Promise.all([cl&&calque(`chev_${cl}_ar`,[ch],po),visage(L,e),pil&&L.v[0]==='h'&&calque(`barbe_${L.v}_${e}_${pil}`,[L.ch],1),calque('ten_'+T[0],T[1]),cl&&calque(`chev_${cl}_av`,[ch],po),L.lun&&simple('lun_'+LUN[L.lun]),L.bo&&!voile&&simple('bo_'+BOU[L.bo]),L.bij&&simple('plus_'+BIJ[L.bij]),L.toq&&simple('plus_toque'),...orn]);
+ const c=toile(CW,CH),g=c.getContext('2d'),d=(o,ctx=g)=>o&&ctx.drawImage(o.c,o.x,o.y);
+ const coupe=o=>{if(!o||!to)return o;const k=toile(o.c.width,o.c.height),x=k.getContext('2d');x.drawImage(o.c,0,0);x.translate(-o.x,-o.y);x.globalCompositeOperation='destination-out';x.beginPath();x.moveTo(0,0);x.lineTo(CW,0);x.lineTo(CW,360);x.quadraticCurveTo(560,170,470,150);x.quadraticCurveTo(360,120,240,150);x.quadraticCurveTo(150,170,0,360);x.fill();return{c:k,x:o.x,y:o.y}};
+ d(coupe(ar));
+ /* tête, avec l'ombre portée des cheveux */
+ const t=toile(CW,CH),x=t.getContext('2d');d(vi,x);d(ba,x);x.globalCompositeOperation='source-atop';if(av&&cl!=='ras'){x.save();x.shadowColor='rgba(20,8,4,.5)';x.shadowBlur=13;x.shadowOffsetX=CW+3;x.shadowOffsetY=7;x.drawImage(av.c,av.x-CW,av.y);x.restore()}g.drawImage(t,0,0);
+ d(co);const col=T[2].length?or:[];if(L.bij===1){d(bi)}col.forEach(o=>d(o));if(L.bij>1)d(bi);d(bo);
+ const lunAp=L.coif==='voile';if(!lunAp)d(lu);d(coupe(av));if(lunAp)d(lu);d(to);return c}
+async function brasDe(L){const T=PLAN(L),[a,b,m]=await Promise.all([charge('bras_main0'),charge('bras_main1'),calque('bras_'+T[3],[T[1][0]])]);const c=toile(CW,CH),g=c.getContext('2d'),s=SPRITES.bras_main0;if(!a||!b||!s)return c;const cl=SPRITES[`tete_${L.v}_calme_0`].m,fo=SPRITES[`tete_${L.v}_calme_1`].m,P=rvb(L.peau),t=Math.max(0,Math.min(1,(lumi(cl)-lumi(P))/(lumi(cl)-lumi(fo)))),{w,h}=s,A=pix(a,w,h),B=pix(b,w,h).data,q=A.data,G=gainP(P,cl.map((v,i)=>v+(fo[i]-v)*t));for(let j=0;j<q.length;j+=4)for(let k=0;k<3;k++)q[j+k]=(q[j+k]+(B[j+k]-q[j+k])*t)*G[k];const k=toile(w,h);k.getContext('2d').putImageData(A,0,0);g.drawImage(k,s.x,s.y);if(m)g.drawImage(m.c,m.x,m.y);return c}
+/* ─── Affichage : perso() rend un cadre vide, rempli dès que ses couches sont prêtes ─── */
+let _u=0;const FICHES=new Map(),FINI=new Map();
+function perso(cle,emo='calme',o={}){const L={...(LOOK[cle]||LOOK.anon)},id='p'+(++_u);FICHES.set(id,{L,emo,o});const gt=(x,y,s,d)=>`<path class="goutte" style="animation-delay:${d}s" d="M${x} ${y} q${8*s} ${13*s} 0 ${19*s} q${-8*s} ${-6*s} 0 ${-19*s}Z"/>`;
+ const e=emo==='choqué'?'choc':emo==='colère'?'colere':emo,sup=emo==='sueur'||emo==='peur'?gt(236,196,1,0)+gt(396,190,1.2,.5)+gt(410,250,.8,.9):emo==='choqué'?gt(402,184,1.1,.1):'';
+ return`<div class="p3 emo-${e}" data-p="${id}" role="img" aria-label="${esc(o.nom||L.nom||'')}, ${emo}"><div class="p3-c"><canvas class="p3-t"></canvas><canvas class="p3-y"></canvas>${sup?`<svg viewBox="0 0 700 728" aria-hidden="true"><defs><linearGradient id="g${id}" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#dff1ff" stop-opacity=".9"/></linearGradient></defs><g fill="url(#g${id})" stroke="#fff" stroke-opacity=".5">${sup}</g></svg>`:''}</div>${o.pointe?'<canvas class="p3-b"></canvas>':''}</div>`}
+const cleL=(L,e)=>{const{nom,...r}=L;return JSON.stringify(r)+e};
+const rendu=(L,e)=>{const k=cleL(L,e);if(FINI.has(k))return FINI.get(k);const v=assemble(L,e);FINI.set(k,v);if(FINI.size>16)FINI.delete(FINI.keys().next().value);return v};
+function pose3(cv,src,lar){const r=Math.min(1,Math.max(.12,lar*Math.min(2,devicePixelRatio||1)/CW)),w=Math.round(CW*r),h=Math.round(CH*r);cv.width=w;cv.height=h;const x=cv.getContext('2d');x.imageSmoothingQuality='high';if(r<.4){let s=src,W=CW,H=CH;while(W/2>w){const t=toile(W/2|0,H/2|0);t.getContext('2d').drawImage(s,0,0,W/2|0,H/2|0);s=t;W=W/2|0;H=H/2|0}x.drawImage(s,0,0,w,h)}else x.drawImage(src,0,0,w,h)}
+async function remplit(el){const f=FICHES.get(el.dataset.p);FICHES.delete(el.dataset.p);if(!f)return;const{L,emo,o}=f,e=FICH[emo]||'calme',lar=el.clientWidth||320;if(!L.v)L.v=L.f?'fj':'hj';try{const c=await rendu(L,e);if(!el.isConnected)return;pose3(el.querySelector('.p3-t'),c,lar);el.classList.add('pret');
+ if(o.pointe){const b=await brasDe(L),z=el.querySelector('.p3-b');if(z){pose3(z,b,lar);z.classList.add('va')}}
+ /* clignement : seules les paupières changent */
+ if(lar>170&&(e==='calme'||e==='confiant'||e==='triste')&&!L.fige&&L.lun!==4){const k=await rendu(L,'clin'),y=el.querySelector('.p3-y');if(!el.isConnected||!y)return;const t=toile(CW,CH),g=t.getContext('2d');g.drawImage(k,0,0);g.globalCompositeOperation='destination-in';const m=toile(CW,CH),q=m.getContext('2d');q.filter='blur(3px)';for(const[x,w]of[[293,33],[382,36]]){q.beginPath();q.ellipse(x,264,w,14,0,0,7);q.fill()}g.drawImage(m,0,0);pose3(y,t,lar);y.classList.add('va')}}catch(x){console.error(x)}}
+let FILE=[],OCC=false;async function defile(){if(OCC)return;OCC=true;while(FILE.length){const el=FILE.shift();if(el.isConnected)await remplit(el);else FICHES.delete(el.dataset.p);if(FILE.length)await new Promise(r=>setTimeout(r,0))}OCC=false}
+const VUS=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){VUS.unobserve(e.target);if(e.target.closest('.acteur,.at-s'))FILE.unshift(e.target);else FILE.push(e.target)}defile()},{rootMargin:'200px'});
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches('.p3'))VUS.observe(n);n.querySelectorAll('.p3').forEach(x=>VUS.observe(x))}}).observe(document.documentElement,{childList:true,subtree:true});
+/* Les couches les plus utiles sont décodées pendant que le joueur lit le menu */
+const prechauffe=()=>{const l=['jug','def','pro'].flatMap(k=>['calme','confiant'].map(e=>[LOOK[k],e]));const f=()=>{const a=l.shift();if(a)rendu({...a[0],v:a[0].v||'fj'},a[1]).then(()=>setTimeout(f,120))};setTimeout(f,1500)};
 const avatar=(cle,emo)=>`<div class="avatar">${perso(cle,emo||'calme')}</div>`;
